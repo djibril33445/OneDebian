@@ -1,0 +1,1778 @@
+diff --git a/CREDITS.md b/CREDITS.md
+index 601582e..ae3d521 100644
+--- a/CREDITS.md
++++ b/CREDITS.md
+@@ -1,5 +1,7 @@
+ # Credits
+ 
++OneDebian (the Debian 13 desktop for the Galaxy S24) is a fork of the `x400` branch of OneOS (crisazas/OneOS, from fahadalijaved/OneOS) and keeps every credit below.
++
+ OneOS is built on other people's work. This file lists it, with the terms it
+ comes under. OneOS's own code is licensed under the Apache License 2.0 (`LICENSE`, `NOTICE`).
+ 
+diff --git a/README.md b/README.md
+index fb4b5a3..34f907f 100644
+--- a/README.md
++++ b/README.md
+@@ -1,357 +1,61 @@
+-<p align="center">
+-  <picture>
+-    <source media="(prefers-color-scheme: dark)" srcset="images/banner-dark-2x.png">
+-    <source media="(prefers-color-scheme: light)" srcset="images/banner-light-2x.png">
+-    <img src="images/banner-light-2x.png" width="100%" alt="OneOS: another Android, next to One UI. Nothing flashed. Switch from an app, come back the same way. A One UI phone and a OneOS foldable, with arrows going both ways.">
+-  </picture>
+-</p>
++# OneDebian
+ 
+-<p align="center">
+-  <img alt="Status: experimental" src="https://img.shields.io/badge/status-experimental-5B3FCB?style=flat-square&labelColor=2B3445">
+-  <img alt="Android 17" src="https://img.shields.io/badge/Android-17-1C5FD6?style=flat-square&labelColor=2B3445">
+-  <img alt="One UI 9" src="https://img.shields.io/badge/One%20UI-9-1C5FD6?style=flat-square&labelColor=2B3445">
+-  <img alt="Root: KernelSU" src="https://img.shields.io/badge/root-KernelSU-1C5FD6?style=flat-square&labelColor=2B3445">
+-  <a href="https://fahadalijaved.github.io/OneOS/" target="_blank" style="text-decoration: none;">
+-    <img alt="Website: OneOS" src="https://img.shields.io/badge/Website-OneOS-10B981?style=flat-square&labelColor=2B3445">
+-  </a>
+-</p>
++**A real Debian 13 desktop (KDE Plasma) on a Samsung Galaxy S24, with nothing flashed.**
+ 
+-OneOS runs a second Android system next to One UI on a rooted Samsung Galaxy
+-and switches between the two without flashing anything. One UI stays
+-installed; the other system lives in a folder on the phone and starts on One
+-UI's kernel as a container with its own zygote and system_server. You switch
+-from the OneOS app and come back with **Back to One UI** (the OneOS app inside
+-the other system) or by holding **Volume Up + Volume Down** for 3 seconds.
+-
+-OneOS started from [OneLineage](https://github.com/WeWaffles/OneLineage) by
+-WeWaffles, and builds its guest images with
+-[MysticGSI](https://github.com/MysticGSI/mysticgsi). See [Credits](#credits).
++OneDebian starts a Debian ARM64 container on top of the phone's One UI kernel ("temp root"): the image, the layers and the logs stay in `userdata`, One UI stays installed, and you return to it by holding **Volume Up + Volume Down for 3 s**. It is a fork of the `x400` branch of [OneOS](https://github.com/fahadalijaved/OneOS), itself derived from [OneLineage](https://github.com/WeWaffles/OneLineage); see [CREDITS.md](CREDITS.md). The previous README is kept in [docs/README-OneOS-upstream.md](docs/README-OneOS-upstream.md).
+ 
+ > [!WARNING]
+-> **Experimental. It can break your phone's data. Do not try this unless you
+-> know what you are doing.** OneOS replaces core parts of a running system as
+-> root. During development a guest system reached One UI's data and deleted
+-> app data and photos, and a guest once took over the phone's lock-screen
+-> hardware slot so that One UI could not unlock until a factory reset. Both
+-> are guarded against now, but untested phones and images can fail in new
+-> ways. **You must back up your accounts and data first, and remove the screen
+-> lock (PIN, pattern, password, fingerprint, face) before switching.** Only use
+-> a phone you can afford to reset. Nothing here is supported by Samsung,
+-> Google or OPPO.
+-
+-## Status
+-
+-App version 0.4.93. Galaxy Z Fold, S, Z Flip, A, F and M phones with Snapdragon,
+-Exynos or MediaTek chips, on One UI 9 (and, for OxygenOS 16 only, on One UI 8);
+-root is required (tested with KernelSU; Magisk and APatch are
+-detected but untested).
+-
+-**Is your phone on the list?** [docs/devices.md](docs/devices.md) names every
+-phone the app accepts, and for each system on it what testers reported in the
+-last days. It is written from the app's own phone table and the reports, so it
+-is the list to trust; the paragraphs below tell how the list grew.
+-
+-The app now uses an adaptive SESL9 card picker, a new OneOS icon, dedicated
+-setup/update and pre-boot checks, and optional verbose entry/return screens.
+-See the [UI gallery](docs/app/redesign-gallery.md) for Fold8 cover and inner
+-screen screenshots, and [boot handoff notes](docs/boot-status.md) for the
+-display lifecycle and release packaging requirements.
+-
+-Where each system has reached the home screen, on our phones and in testers'
+-reports (One UI 9; OxygenOS 16 on One UI 8). What they reported working, item
+-by item and per app version, is in
+-[docs/compatibility.md](docs/compatibility.md).
+-
+-| Guest system | Home screen reached on |
+-| --- | --- |
+-| ColorOS 17, Find N6 build | Galaxy Z Fold8 Ultra, Z Fold8, Z Fold7, Z Fold6, Z Fold5 |
+-| ColorOS 17, Find X9 Ultra IN (global) build | Galaxy S26 Ultra, S26+, S26 (both chips each), S25 Ultra, S25+, S25, S25 Edge, S24 Ultra, S24 (both chips), S23 Ultra, S23+, S23, Z Flip7, Z Flip6, Z Flip5, A57, A56, A55 5G, A54 5G, A36, A35 5G, A34 5G, A27, A26, A17, A17 5G, A16 4G, A16 5G, A15, A07 |
+-| Pixel 11 Fold | Galaxy Z Fold8 Ultra, Z Fold8 |
+-| Pixel 11 Pro | Galaxy S26 Ultra, S26+ (both chips) |
+-| Pixel 9 Pro XL | Galaxy S25 Ultra, S25, S24 Ultra, S24, S24 FE, S23 Ultra, S23+, S23, Z Flip5, A57, A56 |
+-| Infinity-X 4.1 | Galaxy S26 Ultra, S25 Ultra, S25, S24 Ultra, S23 Ultra, S23, Z Fold6, Z Flip5, A57, A56, A54 5G, A36, A27, A26, A17, A17 5G, A16 4G, A16 5G, A07 |
+-| HyperOS (Xiaomi 18 Fold) | Galaxy Z Fold8, Z Fold7, S26 Ultra, S26, S25 Ultra, S25+, S25, S25 Edge, S24 Ultra, S23 Ultra, S23, Z Flip5, A57, A56, A36, A27, A17, A17 5G, A16 4G, A16 5G, A07 |
+-| Nothing OS 5.0 | Galaxy Z Fold8 Ultra, Z Fold7, Z Fold6, S26 Ultra, S26, S25 Ultra, S25+, S25, S25 Edge, S24 Ultra |
+-| OriginOS 7 | Galaxy Z Fold8 Ultra, Z Fold7, S26 Ultra, S25+, S25 |
+-| OxygenOS 16 (Android 16, for phones on One UI 8) | Galaxy S22 Ultra (both chips), S22+, S22 (Snapdragon), S23 FE, A34 5G, A24, A15, M55s, A16 5G (SM-S166V) |
+-
+-Started is not the same as finished: on Infinity-X the reports so far say calls
+-do not work and SMS only sometimes, which is what the IMS switch in Advanced is
+-for (0.4.31, Infinity-X and HyperOS). On the Z Flip5 the camera was broken in
+-both systems; 0.4.31 carries the fix.
+-
+-Untested profiles, where the app asks you to tick that you know before
+-switching: Galaxy Z Fold8 (SM-F971) and Z Fold7 (SM-F966), Galaxy S26+ (SM-S947),
+-S26 (SM-S942, SC-51G), S25+ (SM-S936) and S24 Ultra (SM-S928) with ColorOS; the
+-Pixel 11 Fold image on the Z Fold8, the Pixel 11 Pro image on the Galaxy S26
+-Ultra, S26+ and S26, and the Pixel 9 Pro XL image on the Galaxy S25 Ultra, S25,
+-S25+ and S24 Ultra (the Pixel 11 images need a newer CPU), and from 0.4.30 also on
+-the Galaxy S23, S23+, Z Flip5, Z Flip7, A57 and (0.4.31) A56; and on every Galaxy S phone above, the Find X9 Ultra IN (global) build
+-of ColorOS 17, with Google Play and the Play Store; and on every phone above,
+-Infinity-X 4.1 (0.4.27), a custom Android 17 made for the Find X9 Ultra, with
+-Google Play and Google's apps; and from 0.4.31, on every phone above, HyperOS,
+-Xiaomi's system from the Xiaomi 18 Fold, made for the Galaxy Z Fold8 Ultra and Z
+-Fold8 (its cover screen layout runs on the cover; other phones may try it too,
+-where it runs as a phone). Galaxy S23 (SM-S911),
+-S23+ (SM-S916), from 0.4.29 the Galaxy Z Flip5 (SM-F731, used as a phone on
+-the main screen) and from 0.4.40 the S23 Ultra (SM-S918) are accepted for testing only:
+-their vendor software is too old and the system will most likely not start
+-(One UI comes back by itself; please share the session logs).
+-
+-Exynos, first runs: the Galaxy S26+ with Exynos (SM-S947B, m2s) with both
+-Find X9 Ultra builds and the Pixel 11 Pro image, the Galaxy Z Flip7
+-(SM-F766, Exynos 2500) with both Find X9 Ultra builds, used as a phone on the
+-main screen (no cover screen layout yet), from 0.4.29 the Galaxy A57
+-(SM-A576, a57x) with both Find X9 Ultra builds, the first A-series phone, and
+-from 0.4.31 its smaller sibling the Galaxy A56 (SM-A566, a56x), with the same
+-images, and from 0.4.40 the Galaxy S24 with Exynos 2400 (SM-S921, e1s) with the S23s'
+-images. The Galaxy Z Flip6 (SM-F741, Snapdragon 8 Gen 3 like the S24 Ultra) takes
+-the S24 Ultra's images but HyperOS from 0.4.40, untested, used as a phone on the main screen. The
+-S26+ and Z Flip7 test sessions fixed the first Exynos problems (the phone
+-restarting after the switch); every system on Exynos is still untested. Each
+-of them also offers Infinity-X.
+-
+-Newer additions, each untested until a report says otherwise
+-([docs/devices.md](docs/devices.md) has today's state): from 0.4.67, OxygenOS 16
+-(Android 16) for phones still on One UI 8.0 or 8.5: the Galaxy S22 series, the
+-S23 FE and A, F and M phones, and from 0.4.91 the Galaxy S23, S23+ and S23 Ultra;
+-from 0.4.73, OriginOS 7 (vivo, Android 17) on the
+-Snapdragon Galaxy S26 and S25 phones and the Z Fold8 Ultra, Z Fold8 and Z Fold7,
+-and from 0.4.82 on the Snapdragon S24 and S23 phones; and in 0.4.83 the Galaxy
+-S24+ with Exynos 2400 (SM-S926B, e2s), which, like the Exynos S24, takes the
+-S24 Ultra's six systems: these two are the first Exynos phones to offer
+-OriginOS 7, which has not run on an Exynos phone yet.
+-
+-Release notes are in [changelog.md](changelog.md).
+-
+-Known open issues for each system are in `docs/pixel-guest.md` and
+-`docs/coloros-on-fold.md`.
+-
+-Everything else (other Exynos phones, other models, other images, other
+-Android versions) is refused by the app's compatibility checks.
+-
+-## Your phone is not listed?
+-
+-Run **OneOS Probe** on it. It is a separate read-only app: it changes nothing,
+-and it strips the IMEI, phone numbers and Wi-Fi names from its report (it
+-needs root to read the system). Tap **Run tests**, then **Send to the OneOS
+-team** (from 0.4.29), or **Share** and post the zip with your phone model in
+-**Phone reports** in the [OneOS Telegram group](https://t.me/TheoneOS). New releases are announced
+-there too. Probe is in the same download folder as the app (see the latest
+-release).
+-
+-## Getting started
++> **Experimental, never tested on a real S24.** It replaces parts of a running system as root and sets SELinux to permissive during the session. Back up your data, remove the screen lock before starting, and only use a phone you can afford to reset.
+ 
+-**Before anything else (do not skip these):**
++## Target
+ 
+-1. **Use a tested phone.** The systems above have only been tested on the
+-   phones listed next to them. On any other phone the app warns you, and things
+-   may not work.
+-2. **Back up your accounts and data.** Samsung Cloud, Google and Smart Switch,
+-   plus photos and anything else you can't lose. OneOS guards One UI's data,
+-   but it is experimental.
+-3. **Remove your screen lock.** Settings › Lock screen › Screen lock type ›
+-   **None** or **Swipe**: no PIN, pattern, password, fingerprint or face. If
+-   something goes wrong and the phone boot-loops, a locked phone may need a
+-   factory reset to recover. OneOS will not switch while a lock is set.
+-   From 0.4.32 Advanced has a switch, under **Risky**, to do it anyway: your
+-   One UI apps and photos are encrypted behind that lock, so a session that
+-   leaves the phone unable to accept it is a factory reset, not an
+-   inconvenience. Leave it off unless you have a reason and accept that.
+-   From 0.4.95 a guest can have a screen lock of its own (ColorOS, HyperOS,
+-   Nothing OS, OriginOS): a PIN, pattern or password kept inside the guest,
+-   which never touches One UI's lock. It keeps people out of the guest's
+-   lock screen; it does not protect the data. See
+-   [docs/guest-screen-lock.md](docs/guest-screen-lock.md).
+-4. **Root, battery and heat.** The phone must be rooted (tested with KernelSU),
+-   charged to at least 30 % and not hot (under 42 °C).
+-
+-**Then:**
+-
+-5. Install the OneOS app made for your phone's series and allow it in your
+-   root manager. From 0.4.25 there are three downloads, each about half the
+-   size of the old single app:
+-   `OneOS-<version>-fold.apk` (Galaxy Z Fold8 Ultra, Z Fold8, Z Fold7, Z Fold6, Z Fold5),
+-   `OneOS-<version>-s26.apk` (Galaxy S26 Ultra, S26+, S26, Z Flip8) and
+-   `OneOS-<version>-s25.apk` (every other phone: Galaxy S25 Ultra, S25+, S25, S25 Edge, S25 FE,
+-   the S24, S23 and S22 series, Z Flip7, Z Flip6, Z Flip5, and the A, F and M phones). Installed the wrong one? OneOS tells you which file your
+-   phone needs.
+-6. In OneOS open **Systems**, tap **Download** on the system made for your
+-   phone and download it, on Wi-Fi (3.3 to 5.9 GB).
+-7. Back in OneOS tap **I have the file**, pick the download, then **Set up**.
+-   Setup takes about 15 minutes: keep OneOS open and the phone plugged in. One
+-   UI keeps working meanwhile.
+-8. Tap **Switch**. To come back, tap **Back to One UI** in the other system
+-   (usually no restart), or hold **Volume Up + Volume Down** for 3 seconds.
+-   Stuck on the logo? Hold
+-   **Power + Volume Down** to restart into One UI.
+-
+-If your root does not survive a restart, activate it again after you come back.
+-
+-**Tell us how it went** (from 0.4.29): after a session, open **Last session**
+-and tap **Send to the OneOS team**. Say whether the system started and tick
+-what worked and what had problems (Wi-Fi, calls, Bluetooth, camera and so on);
+-a note and your Telegram name are optional. By default the app sends the short
+-log (the first minutes after the switch and the last two before it ended); it
+-sends the whole session's log when you tick a problem or turn it on. The logs
+-are the same file **Share** sends, with personal data already removed, and the
+-team keeps reports for 30 days. **Share** and **Save** are still there if
+-sending does not work. What everyone reported is counted in
+-[docs/compatibility.md](docs/compatibility.md): per OneOS version, phone and
+-system, how many reports started and what worked (answers only: no names,
+-notes or phone details).
+-
+-You can tick what works while you are still in the other system (from
+-0.4.30): open the OneOS app there and tap **How's it going?**. Back in One UI,
+-**Send to the OneOS team** has your answers filled in.
+-
+-**More than one system** (from 0.4.30): when you set up another system, the
+-one you had stays on the phone as a copy, with its apps and data. Home lists
+-each of them as **Switch to <system>**. One tap puts it back (the system set
+-up now is kept the same way), updates OneOS's files in it if they are older
+-than the app (about 2 minutes) and opens the switch. A copy you no longer
+-need can be deleted there too, or in **Advanced › Free up space**.
+-
+-**Removing OneOS:** in OneOS open **Advanced › Remove OneOS data**. It deletes
+-everything OneOS put on the phone: the system you set up (with the apps and
+-accounts in it), older copies and the session logs. It checks first that
+-nothing of a session is still connected to One UI, and refuses otherwise. One
+-UI and its data are not touched, and downloaded system files stay where you
+-saved them. Then uninstall the app as usual. Without the app, the same cleanup
+-runs from a root shell such as Termux: `sh remove-oneos-data.sh` (from
+-`scripts/`; it asks su for root, and `--dry-run` shows first what it would
+-delete).
++| | |
++|---|---|
++| Device | Samsung Galaxy S24 (Exynos 2400, SM-S921B), kernel android14-6.1 |
++| Requirements | Root (KernelSU), One UI fully booted |
++| Display | 1080x2340, 120 Hz, fixed portrait |
++| GPU | Xclipse 940 through `/dev/dri/renderD128`: Mesa RADV + Zink |
++| Desktop | Debian 13, KDE Plasma 6.3, virtual KWin, PipeWire |
++| Fallback | llvmpipe (CPU) if RADV/Zink fails to start, never a black screen |
+ 
+ ## How it works
+ 
+-1. On a build machine, an OEM firmware image is turned into a system image
+-   (with MysticGSI, outside this repository), and `scripts/make-overlays.sh`
+-   patches its framework (`switcher/patches/`) so it can run as a guest next to
+-   One UI.
+-2. The app checks the phone and the image (size and SHA-256 against its own
+-   table), then, as root, stages the image and its patched files in
+-   `/data/local/tmp/oneos`.
+-3. `switcher/assets/oneos_switch.sh` stops One UI's zygote and system_server
+-   (the kernel, vendor services and radio keep running) and `guest_prepare.sh`
+-   / `guest_start.sh` start the guest's own framework in a mount namespace whose
+-   `/system` is the image and whose `/data` is the stage.
+-4. Guards keep the guest away from One UI's data and keys: its own vold,
+-   storage and installd guards, no weaver or gatekeeper writes, no new users,
+-   app ids of its own (`docs/app/patch-catalog.md`).
+-5. `return_to_oneui.sh` stops the guest and gives the phone back to One UI, in
+-   place when it can and by a reboot otherwise (`docs/inplace-return.md`).
+-
+-## Guest root and modules
+-
+-The pre-boot page and guest OneOS app can manage guest-specific root grants,
+-modules and a selected Zygisk framework. See [setup and build instructions](docs/guest-runtime.md)
+-and [root-provider compatibility limits](docs/guest-root-provider-compatibility.md).
++1. `oneos_switch.sh` sets SELinux to permissive right at the start (and restores it if the preflight refuses), stops One UI and pivots into the container.
++2. `x400-debian/oneos/guest_start.sh` bind-mounts `/dev/dri` and `/dev/dma_heap` into the rootfs, applies `chmod 666`, writes the display profile and starts the session.
++3. `session-inner.sh` configures Zink (`MESA_LOADER_DRIVER_OVERRIDE=zink`, `WLR_DRM_DEVICES=/dev/dri/card0`, RADV ICD), probes it, and starts KWin at 1080x2340@120.
++4. `capture` sends KWin's frames to a SurfaceControl layer; `inputd` injects touch input.
+ 
+-## Repository
++Details, variables and risks: [x400-debian/S24.md](x400-debian/S24.md). Original plan: [PLAN-linux-x400.md](PLAN-linux-x400.md).
+ 
+-| Path | What it is |
+-| --- | --- |
+-| `app-android/` | The OneOS app and OneOS Probe (Kotlin, One UI look through SESL), the in-guest Back to One UI app, and their tests |
+-| `switcher/assets/` | The session scripts the app ships: switch, prepare, start, return, bridges |
+-| `switcher/patches/` | Framework patchers (Python and smali) applied by `make-overlays.sh`, and Samsung's installd interface table |
+-| `switcher/overlays/`, `switcher/native/` | Runtime resource overlays, and the source of the guest zygote launcher (`zygote_exec`) |
+-| `scripts/` | Build-machine tools: the overlay build, adb deploy for development, log collection |
+-| `docs/` | Design notes, the patch catalog, and what each test session showed |
++## Build and run
+ 
+-## Building from source
++On the PC (sudo, debootstrap, qemu-user-static, gcc-aarch64-linux-gnu, NDK 28.2, javac/d8, adb):
+ 
+-```sh
+-git clone https://github.com/fahadalijaved/OneOS.git
+-cd OneOS/app-android
+-./gradlew assembleProbeDebug     # OneOS Probe: needs nothing outside this repository
+-./gradlew test                   # unit tests (dash or busybox for the root script tests)
+ ```
+-
+-Requirements: JDK 21, the Android SDK with platform `android-37`
+-(`ANDROID_HOME` or `sdk.dir` in `local.properties`), and internet access to
+-Google Maven and Maven Central. Details: `app-android/README.md`.
+-
+-The full OneOS app (`assembleFullDebug`, `assembleFullRelease`) also packs the
+-package sets: the files OneOS patches out of each built system image, from
+-`../out/overlays*`. They are not in this repository. Building the guest images
+-themselves is not part of this repository either (OneOS's images are built with
+-MysticGSI, see Credits). What is here is how OneOS patches a built image:
+-
+-```sh
+-APKTOOL=/path/to/apktool.jar EXTRACT_EROFS=/path/to/extract.erofs \
+-    scripts/make-overlays.sh <system.img> out/overlays   # the set for that image
++sh x400-debian/build-rootfs.sh        # out/debian-rootfs.ext4
++sh x400/input/build.sh                # inputd, keys, pend
++sh x400-debian/input/build.sh         # KWin shims (input, 120 Hz)
++sh x400/display/build.sh              # x400-display.dex + libx400display.so
++sh x400-debian/display/build.sh       # capture (needs out/rootfs-plasma: sh x400/build-rootfs-plasma.sh)
++sh x400-debian/oneos/deploy.sh        # pushes everything to the S24, starts nothing
+ ```
+ 
+-The build fails unless every file matches `app-android/packages/<set>.sha256`
+-exactly, so the sets must come from the same firmware builds. Release builds
+-are signed with a key from `~/.oneos-release/keystore.properties`
+-(`storeFile`, `storePassword`, `keyAlias`, `keyPassword`); without it the
+-release packaging stops. Debug builds use your machine's debug key.
+-
+-## Where the images come from
++On the phone, with One UI settled:
+ 
+-This repository does not host system images, OEM firmware or the patched
+-framework files built from them, and GitHub releases never carry them. They
+-contain Samsung's, Google's or OPPO's code. The guest images are built from
+-the vendor's own firmware outside this repository, and the app accepts only
+-the builds whose size and SHA-256 it knows
+-(`app-android/core/model/src/main/kotlin/com/fahadali/oneos/core/model/Images.kt`).
+-The `firmware/` and `out/` folders are ignored by git for that reason.
++```
++adb shell su -c 'ONEOS_RETURN_MODE=inplace sh /data/local/tmp/oneos/oneos_switch.sh'
++```
+ 
+-## License
++Back to One UI: Volume Up + Volume Down for 3 s, or the "Volver a One UI" icon. Logs: `/data/local/tmp/oneos/data/x400/logs/` (`gpu-choice.txt` says which GPU the desktop got).
+ 
+-OneOS is licensed under the [Apache License 2.0](LICENSE). Parts of this
+-repository come from other projects and keep their own terms: the
+-OneLineage-derived session scripts (published with WeWaffles' permission). See
+-[NOTICE](NOTICE) and [CREDITS.md](CREDITS.md).
++## Settings
+ 
+-## Credits
++`X400_GPU=drm|venus|sw` (default `drm`), `X400_W`, `X400_H`, `X400_HZ`, `X400_SHARE=0|ro|rw`, `X400_PLASMA_MOBILE=1`, `X400_THERMAL_CAP=<°C>|0`, `X400_ROTATE=1`.
+ 
+-- **[OneLineage](https://github.com/WeWaffles/OneLineage)** by **WeWaffles**:
+-  the container hot-switch OneOS is built on. OneOS's session scripts started
+-  from OneLineage's, and WeWaffles gave permission to publish this work on top
+-  of it, with credit here and in the app.
+-- **[MysticGSI](https://github.com/MysticGSI/mysticgsi)** (The MysticGSI
+-  Authors, Apache-2.0): builds the guest images OneOS runs (not part of this
+-  repository). MysticGSI includes TrebleDroid work by Pierre-Hugues Husson
+-  (phh) and contributors.
+-- **[Project Infinity-X](https://github.com/ProjectInfinity-X)** and its Find X9
+-  Ultra build ([X9UInfinityX](https://github.com/X9UInfinityX)): the Infinity-X
+-  system OneOS runs from 0.4.27, unchanged, with OneOS's own framework patches.
+-- **[OneUIProject](https://github.com/OneUIProject)**: SESL, oneui-design and
+-  oneui-icons (MIT) give the app its One UI look.
+-- **[Josh Skinner (@thatjoshguy67)](https://github.com/thatjoshguy67)**: Galaxy
+-  Z Fold8 support ([pull request #1](https://github.com/fahadalijaved/OneOS/pull/1)):
+-  the Fold8's Find N6 ColorOS set, its cover display, Quick Settings, AOD, widgets,
+-  Pocket Studio and Google fixes, and Samsung's hinge sensor for half-folded
+-  postures and the open/close animations in ColorOS and Pixel, which the Z Fold8
+-  Ultra uses too. Also provided base style for OneOS website.
+-- **[@vdcoolok](https://github.com/vdcoolok)**: the screen lock kept inside the guest
+-  ([pull request #152](https://github.com/fahadalijaved/OneOS/pull/152)), which the guest's own
+-  PIN, pattern or password of 0.4.95 follows, and its enrolment handle (0.5.17); fingerprint and
+-  face unlock with One UI's own enrolments: the guest reaching the phone's fingerprint sensor and
+-  One UI's enrolment lists carried into the guest (0.5.17, Nothing OS first); and earlier the
+-  guest SMS fixes (#58), faster starts and returns (#107) and live wallpapers kept (#133).
+-- **[@Sa12008s](https://github.com/Sa12008s)**: ColorOS's stable display size on QHD Galaxies left at
+-  FHD+ (0.5.35), found, fixed and tested on the phone.
+-- **[@syedarhamraza](https://github.com/syedarhamraza)**: Wireless debugging inside a system accepting
+-  devices paired there ([pull request #298](https://github.com/fahadalijaved/OneOS/pull/298)).
+-- **[@bidaighrissi1-stack](https://github.com/bidaighrissi1-stack)**: the Galaxy M36 5G profile
+-  ([pull request #327](https://github.com/fahadalijaved/OneOS/pull/327)).
+-- **[ducttape33](https://github.com/ducttape33)** and **[kett1m](https://github.com/kett1m)**:
+-  [backdownload](https://github.com/kett1m/backdownload) (GPL-3.0), which keeps Samsung's Download
+-  Mode reachable with a screen lock set and returns there when a switch fails.
+-- **[fouadd](https://github.com/fouadd123)**: the OneOS website
+-  ([pull request #237](https://github.com/fahadalijaved/OneOS/pull/237)).
+-- smali/dexlib2, AndroidX, Kotlin, Guava, ZXing and others: the full list with
+-  licenses is in [CREDITS.md](CREDITS.md).
++## Check first
+ 
+-Not affiliated with Samsung, Google, OPPO, OnePlus, Project Infinity-X or the LineageOS project.
+-Galaxy and One UI are trademarks of Samsung Electronics; Android and Pixel of Google LLC; ColorOS of
+-OPPO; LineageOS of LineageOS LLC.
++RADV needs an amdgpu-compatible kernel driver behind `/dev/dri/renderD128`. Samsung's Xclipse 940 driver is proprietary, so check `ls -l /dev/dri; cat /sys/class/drm/renderD128/device/uevent`. If it does not answer, the desktop runs on llvmpipe.
+ 
+-## Contributor patch channels
++## License
+ 
+-Device-scoped experimental patch sources can be registered alongside the stable
+-OneOS patches. See the [patch authoring and publishing guide](docs/fold8-patch-channels.md)
+-for supported file schemas, source registration, build examples, testing and rollback.
++Apache 2.0 (`LICENSE`, `NOTICE`), credits in [CREDITS.md](CREDITS.md).
+diff --git a/docs/README-OneOS-upstream.md b/docs/README-OneOS-upstream.md
+new file mode 100644
+index 0000000..fb4b5a3
+--- /dev/null
++++ b/docs/README-OneOS-upstream.md
+@@ -0,0 +1,357 @@
++<p align="center">
++  <picture>
++    <source media="(prefers-color-scheme: dark)" srcset="images/banner-dark-2x.png">
++    <source media="(prefers-color-scheme: light)" srcset="images/banner-light-2x.png">
++    <img src="images/banner-light-2x.png" width="100%" alt="OneOS: another Android, next to One UI. Nothing flashed. Switch from an app, come back the same way. A One UI phone and a OneOS foldable, with arrows going both ways.">
++  </picture>
++</p>
++
++<p align="center">
++  <img alt="Status: experimental" src="https://img.shields.io/badge/status-experimental-5B3FCB?style=flat-square&labelColor=2B3445">
++  <img alt="Android 17" src="https://img.shields.io/badge/Android-17-1C5FD6?style=flat-square&labelColor=2B3445">
++  <img alt="One UI 9" src="https://img.shields.io/badge/One%20UI-9-1C5FD6?style=flat-square&labelColor=2B3445">
++  <img alt="Root: KernelSU" src="https://img.shields.io/badge/root-KernelSU-1C5FD6?style=flat-square&labelColor=2B3445">
++  <a href="https://fahadalijaved.github.io/OneOS/" target="_blank" style="text-decoration: none;">
++    <img alt="Website: OneOS" src="https://img.shields.io/badge/Website-OneOS-10B981?style=flat-square&labelColor=2B3445">
++  </a>
++</p>
++
++OneOS runs a second Android system next to One UI on a rooted Samsung Galaxy
++and switches between the two without flashing anything. One UI stays
++installed; the other system lives in a folder on the phone and starts on One
++UI's kernel as a container with its own zygote and system_server. You switch
++from the OneOS app and come back with **Back to One UI** (the OneOS app inside
++the other system) or by holding **Volume Up + Volume Down** for 3 seconds.
++
++OneOS started from [OneLineage](https://github.com/WeWaffles/OneLineage) by
++WeWaffles, and builds its guest images with
++[MysticGSI](https://github.com/MysticGSI/mysticgsi). See [Credits](#credits).
++
++> [!WARNING]
++> **Experimental. It can break your phone's data. Do not try this unless you
++> know what you are doing.** OneOS replaces core parts of a running system as
++> root. During development a guest system reached One UI's data and deleted
++> app data and photos, and a guest once took over the phone's lock-screen
++> hardware slot so that One UI could not unlock until a factory reset. Both
++> are guarded against now, but untested phones and images can fail in new
++> ways. **You must back up your accounts and data first, and remove the screen
++> lock (PIN, pattern, password, fingerprint, face) before switching.** Only use
++> a phone you can afford to reset. Nothing here is supported by Samsung,
++> Google or OPPO.
++
++## Status
++
++App version 0.4.93. Galaxy Z Fold, S, Z Flip, A, F and M phones with Snapdragon,
++Exynos or MediaTek chips, on One UI 9 (and, for OxygenOS 16 only, on One UI 8);
++root is required (tested with KernelSU; Magisk and APatch are
++detected but untested).
++
++**Is your phone on the list?** [docs/devices.md](docs/devices.md) names every
++phone the app accepts, and for each system on it what testers reported in the
++last days. It is written from the app's own phone table and the reports, so it
++is the list to trust; the paragraphs below tell how the list grew.
++
++The app now uses an adaptive SESL9 card picker, a new OneOS icon, dedicated
++setup/update and pre-boot checks, and optional verbose entry/return screens.
++See the [UI gallery](docs/app/redesign-gallery.md) for Fold8 cover and inner
++screen screenshots, and [boot handoff notes](docs/boot-status.md) for the
++display lifecycle and release packaging requirements.
++
++Where each system has reached the home screen, on our phones and in testers'
++reports (One UI 9; OxygenOS 16 on One UI 8). What they reported working, item
++by item and per app version, is in
++[docs/compatibility.md](docs/compatibility.md).
++
++| Guest system | Home screen reached on |
++| --- | --- |
++| ColorOS 17, Find N6 build | Galaxy Z Fold8 Ultra, Z Fold8, Z Fold7, Z Fold6, Z Fold5 |
++| ColorOS 17, Find X9 Ultra IN (global) build | Galaxy S26 Ultra, S26+, S26 (both chips each), S25 Ultra, S25+, S25, S25 Edge, S24 Ultra, S24 (both chips), S23 Ultra, S23+, S23, Z Flip7, Z Flip6, Z Flip5, A57, A56, A55 5G, A54 5G, A36, A35 5G, A34 5G, A27, A26, A17, A17 5G, A16 4G, A16 5G, A15, A07 |
++| Pixel 11 Fold | Galaxy Z Fold8 Ultra, Z Fold8 |
++| Pixel 11 Pro | Galaxy S26 Ultra, S26+ (both chips) |
++| Pixel 9 Pro XL | Galaxy S25 Ultra, S25, S24 Ultra, S24, S24 FE, S23 Ultra, S23+, S23, Z Flip5, A57, A56 |
++| Infinity-X 4.1 | Galaxy S26 Ultra, S25 Ultra, S25, S24 Ultra, S23 Ultra, S23, Z Fold6, Z Flip5, A57, A56, A54 5G, A36, A27, A26, A17, A17 5G, A16 4G, A16 5G, A07 |
++| HyperOS (Xiaomi 18 Fold) | Galaxy Z Fold8, Z Fold7, S26 Ultra, S26, S25 Ultra, S25+, S25, S25 Edge, S24 Ultra, S23 Ultra, S23, Z Flip5, A57, A56, A36, A27, A17, A17 5G, A16 4G, A16 5G, A07 |
++| Nothing OS 5.0 | Galaxy Z Fold8 Ultra, Z Fold7, Z Fold6, S26 Ultra, S26, S25 Ultra, S25+, S25, S25 Edge, S24 Ultra |
++| OriginOS 7 | Galaxy Z Fold8 Ultra, Z Fold7, S26 Ultra, S25+, S25 |
++| OxygenOS 16 (Android 16, for phones on One UI 8) | Galaxy S22 Ultra (both chips), S22+, S22 (Snapdragon), S23 FE, A34 5G, A24, A15, M55s, A16 5G (SM-S166V) |
++
++Started is not the same as finished: on Infinity-X the reports so far say calls
++do not work and SMS only sometimes, which is what the IMS switch in Advanced is
++for (0.4.31, Infinity-X and HyperOS). On the Z Flip5 the camera was broken in
++both systems; 0.4.31 carries the fix.
++
++Untested profiles, where the app asks you to tick that you know before
++switching: Galaxy Z Fold8 (SM-F971) and Z Fold7 (SM-F966), Galaxy S26+ (SM-S947),
++S26 (SM-S942, SC-51G), S25+ (SM-S936) and S24 Ultra (SM-S928) with ColorOS; the
++Pixel 11 Fold image on the Z Fold8, the Pixel 11 Pro image on the Galaxy S26
++Ultra, S26+ and S26, and the Pixel 9 Pro XL image on the Galaxy S25 Ultra, S25,
++S25+ and S24 Ultra (the Pixel 11 images need a newer CPU), and from 0.4.30 also on
++the Galaxy S23, S23+, Z Flip5, Z Flip7, A57 and (0.4.31) A56; and on every Galaxy S phone above, the Find X9 Ultra IN (global) build
++of ColorOS 17, with Google Play and the Play Store; and on every phone above,
++Infinity-X 4.1 (0.4.27), a custom Android 17 made for the Find X9 Ultra, with
++Google Play and Google's apps; and from 0.4.31, on every phone above, HyperOS,
++Xiaomi's system from the Xiaomi 18 Fold, made for the Galaxy Z Fold8 Ultra and Z
++Fold8 (its cover screen layout runs on the cover; other phones may try it too,
++where it runs as a phone). Galaxy S23 (SM-S911),
++S23+ (SM-S916), from 0.4.29 the Galaxy Z Flip5 (SM-F731, used as a phone on
++the main screen) and from 0.4.40 the S23 Ultra (SM-S918) are accepted for testing only:
++their vendor software is too old and the system will most likely not start
++(One UI comes back by itself; please share the session logs).
++
++Exynos, first runs: the Galaxy S26+ with Exynos (SM-S947B, m2s) with both
++Find X9 Ultra builds and the Pixel 11 Pro image, the Galaxy Z Flip7
++(SM-F766, Exynos 2500) with both Find X9 Ultra builds, used as a phone on the
++main screen (no cover screen layout yet), from 0.4.29 the Galaxy A57
++(SM-A576, a57x) with both Find X9 Ultra builds, the first A-series phone, and
++from 0.4.31 its smaller sibling the Galaxy A56 (SM-A566, a56x), with the same
++images, and from 0.4.40 the Galaxy S24 with Exynos 2400 (SM-S921, e1s) with the S23s'
++images. The Galaxy Z Flip6 (SM-F741, Snapdragon 8 Gen 3 like the S24 Ultra) takes
++the S24 Ultra's images but HyperOS from 0.4.40, untested, used as a phone on the main screen. The
++S26+ and Z Flip7 test sessions fixed the first Exynos problems (the phone
++restarting after the switch); every system on Exynos is still untested. Each
++of them also offers Infinity-X.
++
++Newer additions, each untested until a report says otherwise
++([docs/devices.md](docs/devices.md) has today's state): from 0.4.67, OxygenOS 16
++(Android 16) for phones still on One UI 8.0 or 8.5: the Galaxy S22 series, the
++S23 FE and A, F and M phones, and from 0.4.91 the Galaxy S23, S23+ and S23 Ultra;
++from 0.4.73, OriginOS 7 (vivo, Android 17) on the
++Snapdragon Galaxy S26 and S25 phones and the Z Fold8 Ultra, Z Fold8 and Z Fold7,
++and from 0.4.82 on the Snapdragon S24 and S23 phones; and in 0.4.83 the Galaxy
++S24+ with Exynos 2400 (SM-S926B, e2s), which, like the Exynos S24, takes the
++S24 Ultra's six systems: these two are the first Exynos phones to offer
++OriginOS 7, which has not run on an Exynos phone yet.
++
++Release notes are in [changelog.md](changelog.md).
++
++Known open issues for each system are in `docs/pixel-guest.md` and
++`docs/coloros-on-fold.md`.
++
++Everything else (other Exynos phones, other models, other images, other
++Android versions) is refused by the app's compatibility checks.
++
++## Your phone is not listed?
++
++Run **OneOS Probe** on it. It is a separate read-only app: it changes nothing,
++and it strips the IMEI, phone numbers and Wi-Fi names from its report (it
++needs root to read the system). Tap **Run tests**, then **Send to the OneOS
++team** (from 0.4.29), or **Share** and post the zip with your phone model in
++**Phone reports** in the [OneOS Telegram group](https://t.me/TheoneOS). New releases are announced
++there too. Probe is in the same download folder as the app (see the latest
++release).
++
++## Getting started
++
++**Before anything else (do not skip these):**
++
++1. **Use a tested phone.** The systems above have only been tested on the
++   phones listed next to them. On any other phone the app warns you, and things
++   may not work.
++2. **Back up your accounts and data.** Samsung Cloud, Google and Smart Switch,
++   plus photos and anything else you can't lose. OneOS guards One UI's data,
++   but it is experimental.
++3. **Remove your screen lock.** Settings › Lock screen › Screen lock type ›
++   **None** or **Swipe**: no PIN, pattern, password, fingerprint or face. If
++   something goes wrong and the phone boot-loops, a locked phone may need a
++   factory reset to recover. OneOS will not switch while a lock is set.
++   From 0.4.32 Advanced has a switch, under **Risky**, to do it anyway: your
++   One UI apps and photos are encrypted behind that lock, so a session that
++   leaves the phone unable to accept it is a factory reset, not an
++   inconvenience. Leave it off unless you have a reason and accept that.
++   From 0.4.95 a guest can have a screen lock of its own (ColorOS, HyperOS,
++   Nothing OS, OriginOS): a PIN, pattern or password kept inside the guest,
++   which never touches One UI's lock. It keeps people out of the guest's
++   lock screen; it does not protect the data. See
++   [docs/guest-screen-lock.md](docs/guest-screen-lock.md).
++4. **Root, battery and heat.** The phone must be rooted (tested with KernelSU),
++   charged to at least 30 % and not hot (under 42 °C).
++
++**Then:**
++
++5. Install the OneOS app made for your phone's series and allow it in your
++   root manager. From 0.4.25 there are three downloads, each about half the
++   size of the old single app:
++   `OneOS-<version>-fold.apk` (Galaxy Z Fold8 Ultra, Z Fold8, Z Fold7, Z Fold6, Z Fold5),
++   `OneOS-<version>-s26.apk` (Galaxy S26 Ultra, S26+, S26, Z Flip8) and
++   `OneOS-<version>-s25.apk` (every other phone: Galaxy S25 Ultra, S25+, S25, S25 Edge, S25 FE,
++   the S24, S23 and S22 series, Z Flip7, Z Flip6, Z Flip5, and the A, F and M phones). Installed the wrong one? OneOS tells you which file your
++   phone needs.
++6. In OneOS open **Systems**, tap **Download** on the system made for your
++   phone and download it, on Wi-Fi (3.3 to 5.9 GB).
++7. Back in OneOS tap **I have the file**, pick the download, then **Set up**.
++   Setup takes about 15 minutes: keep OneOS open and the phone plugged in. One
++   UI keeps working meanwhile.
++8. Tap **Switch**. To come back, tap **Back to One UI** in the other system
++   (usually no restart), or hold **Volume Up + Volume Down** for 3 seconds.
++   Stuck on the logo? Hold
++   **Power + Volume Down** to restart into One UI.
++
++If your root does not survive a restart, activate it again after you come back.
++
++**Tell us how it went** (from 0.4.29): after a session, open **Last session**
++and tap **Send to the OneOS team**. Say whether the system started and tick
++what worked and what had problems (Wi-Fi, calls, Bluetooth, camera and so on);
++a note and your Telegram name are optional. By default the app sends the short
++log (the first minutes after the switch and the last two before it ended); it
++sends the whole session's log when you tick a problem or turn it on. The logs
++are the same file **Share** sends, with personal data already removed, and the
++team keeps reports for 30 days. **Share** and **Save** are still there if
++sending does not work. What everyone reported is counted in
++[docs/compatibility.md](docs/compatibility.md): per OneOS version, phone and
++system, how many reports started and what worked (answers only: no names,
++notes or phone details).
++
++You can tick what works while you are still in the other system (from
++0.4.30): open the OneOS app there and tap **How's it going?**. Back in One UI,
++**Send to the OneOS team** has your answers filled in.
++
++**More than one system** (from 0.4.30): when you set up another system, the
++one you had stays on the phone as a copy, with its apps and data. Home lists
++each of them as **Switch to <system>**. One tap puts it back (the system set
++up now is kept the same way), updates OneOS's files in it if they are older
++than the app (about 2 minutes) and opens the switch. A copy you no longer
++need can be deleted there too, or in **Advanced › Free up space**.
++
++**Removing OneOS:** in OneOS open **Advanced › Remove OneOS data**. It deletes
++everything OneOS put on the phone: the system you set up (with the apps and
++accounts in it), older copies and the session logs. It checks first that
++nothing of a session is still connected to One UI, and refuses otherwise. One
++UI and its data are not touched, and downloaded system files stay where you
++saved them. Then uninstall the app as usual. Without the app, the same cleanup
++runs from a root shell such as Termux: `sh remove-oneos-data.sh` (from
++`scripts/`; it asks su for root, and `--dry-run` shows first what it would
++delete).
++
++## How it works
++
++1. On a build machine, an OEM firmware image is turned into a system image
++   (with MysticGSI, outside this repository), and `scripts/make-overlays.sh`
++   patches its framework (`switcher/patches/`) so it can run as a guest next to
++   One UI.
++2. The app checks the phone and the image (size and SHA-256 against its own
++   table), then, as root, stages the image and its patched files in
++   `/data/local/tmp/oneos`.
++3. `switcher/assets/oneos_switch.sh` stops One UI's zygote and system_server
++   (the kernel, vendor services and radio keep running) and `guest_prepare.sh`
++   / `guest_start.sh` start the guest's own framework in a mount namespace whose
++   `/system` is the image and whose `/data` is the stage.
++4. Guards keep the guest away from One UI's data and keys: its own vold,
++   storage and installd guards, no weaver or gatekeeper writes, no new users,
++   app ids of its own (`docs/app/patch-catalog.md`).
++5. `return_to_oneui.sh` stops the guest and gives the phone back to One UI, in
++   place when it can and by a reboot otherwise (`docs/inplace-return.md`).
++
++## Guest root and modules
++
++The pre-boot page and guest OneOS app can manage guest-specific root grants,
++modules and a selected Zygisk framework. See [setup and build instructions](docs/guest-runtime.md)
++and [root-provider compatibility limits](docs/guest-root-provider-compatibility.md).
++
++## Repository
++
++| Path | What it is |
++| --- | --- |
++| `app-android/` | The OneOS app and OneOS Probe (Kotlin, One UI look through SESL), the in-guest Back to One UI app, and their tests |
++| `switcher/assets/` | The session scripts the app ships: switch, prepare, start, return, bridges |
++| `switcher/patches/` | Framework patchers (Python and smali) applied by `make-overlays.sh`, and Samsung's installd interface table |
++| `switcher/overlays/`, `switcher/native/` | Runtime resource overlays, and the source of the guest zygote launcher (`zygote_exec`) |
++| `scripts/` | Build-machine tools: the overlay build, adb deploy for development, log collection |
++| `docs/` | Design notes, the patch catalog, and what each test session showed |
++
++## Building from source
++
++```sh
++git clone https://github.com/fahadalijaved/OneOS.git
++cd OneOS/app-android
++./gradlew assembleProbeDebug     # OneOS Probe: needs nothing outside this repository
++./gradlew test                   # unit tests (dash or busybox for the root script tests)
++```
++
++Requirements: JDK 21, the Android SDK with platform `android-37`
++(`ANDROID_HOME` or `sdk.dir` in `local.properties`), and internet access to
++Google Maven and Maven Central. Details: `app-android/README.md`.
++
++The full OneOS app (`assembleFullDebug`, `assembleFullRelease`) also packs the
++package sets: the files OneOS patches out of each built system image, from
++`../out/overlays*`. They are not in this repository. Building the guest images
++themselves is not part of this repository either (OneOS's images are built with
++MysticGSI, see Credits). What is here is how OneOS patches a built image:
++
++```sh
++APKTOOL=/path/to/apktool.jar EXTRACT_EROFS=/path/to/extract.erofs \
++    scripts/make-overlays.sh <system.img> out/overlays   # the set for that image
++```
++
++The build fails unless every file matches `app-android/packages/<set>.sha256`
++exactly, so the sets must come from the same firmware builds. Release builds
++are signed with a key from `~/.oneos-release/keystore.properties`
++(`storeFile`, `storePassword`, `keyAlias`, `keyPassword`); without it the
++release packaging stops. Debug builds use your machine's debug key.
++
++## Where the images come from
++
++This repository does not host system images, OEM firmware or the patched
++framework files built from them, and GitHub releases never carry them. They
++contain Samsung's, Google's or OPPO's code. The guest images are built from
++the vendor's own firmware outside this repository, and the app accepts only
++the builds whose size and SHA-256 it knows
++(`app-android/core/model/src/main/kotlin/com/fahadali/oneos/core/model/Images.kt`).
++The `firmware/` and `out/` folders are ignored by git for that reason.
++
++## License
++
++OneOS is licensed under the [Apache License 2.0](LICENSE). Parts of this
++repository come from other projects and keep their own terms: the
++OneLineage-derived session scripts (published with WeWaffles' permission). See
++[NOTICE](NOTICE) and [CREDITS.md](CREDITS.md).
++
++## Credits
++
++- **[OneLineage](https://github.com/WeWaffles/OneLineage)** by **WeWaffles**:
++  the container hot-switch OneOS is built on. OneOS's session scripts started
++  from OneLineage's, and WeWaffles gave permission to publish this work on top
++  of it, with credit here and in the app.
++- **[MysticGSI](https://github.com/MysticGSI/mysticgsi)** (The MysticGSI
++  Authors, Apache-2.0): builds the guest images OneOS runs (not part of this
++  repository). MysticGSI includes TrebleDroid work by Pierre-Hugues Husson
++  (phh) and contributors.
++- **[Project Infinity-X](https://github.com/ProjectInfinity-X)** and its Find X9
++  Ultra build ([X9UInfinityX](https://github.com/X9UInfinityX)): the Infinity-X
++  system OneOS runs from 0.4.27, unchanged, with OneOS's own framework patches.
++- **[OneUIProject](https://github.com/OneUIProject)**: SESL, oneui-design and
++  oneui-icons (MIT) give the app its One UI look.
++- **[Josh Skinner (@thatjoshguy67)](https://github.com/thatjoshguy67)**: Galaxy
++  Z Fold8 support ([pull request #1](https://github.com/fahadalijaved/OneOS/pull/1)):
++  the Fold8's Find N6 ColorOS set, its cover display, Quick Settings, AOD, widgets,
++  Pocket Studio and Google fixes, and Samsung's hinge sensor for half-folded
++  postures and the open/close animations in ColorOS and Pixel, which the Z Fold8
++  Ultra uses too. Also provided base style for OneOS website.
++- **[@vdcoolok](https://github.com/vdcoolok)**: the screen lock kept inside the guest
++  ([pull request #152](https://github.com/fahadalijaved/OneOS/pull/152)), which the guest's own
++  PIN, pattern or password of 0.4.95 follows, and its enrolment handle (0.5.17); fingerprint and
++  face unlock with One UI's own enrolments: the guest reaching the phone's fingerprint sensor and
++  One UI's enrolment lists carried into the guest (0.5.17, Nothing OS first); and earlier the
++  guest SMS fixes (#58), faster starts and returns (#107) and live wallpapers kept (#133).
++- **[@Sa12008s](https://github.com/Sa12008s)**: ColorOS's stable display size on QHD Galaxies left at
++  FHD+ (0.5.35), found, fixed and tested on the phone.
++- **[@syedarhamraza](https://github.com/syedarhamraza)**: Wireless debugging inside a system accepting
++  devices paired there ([pull request #298](https://github.com/fahadalijaved/OneOS/pull/298)).
++- **[@bidaighrissi1-stack](https://github.com/bidaighrissi1-stack)**: the Galaxy M36 5G profile
++  ([pull request #327](https://github.com/fahadalijaved/OneOS/pull/327)).
++- **[ducttape33](https://github.com/ducttape33)** and **[kett1m](https://github.com/kett1m)**:
++  [backdownload](https://github.com/kett1m/backdownload) (GPL-3.0), which keeps Samsung's Download
++  Mode reachable with a screen lock set and returns there when a switch fails.
++- **[fouadd](https://github.com/fouadd123)**: the OneOS website
++  ([pull request #237](https://github.com/fahadalijaved/OneOS/pull/237)).
++- smali/dexlib2, AndroidX, Kotlin, Guava, ZXing and others: the full list with
++  licenses is in [CREDITS.md](CREDITS.md).
++
++Not affiliated with Samsung, Google, OPPO, OnePlus, Project Infinity-X or the LineageOS project.
++Galaxy and One UI are trademarks of Samsung Electronics; Android and Pixel of Google LLC; ColorOS of
++OPPO; LineageOS of LineageOS LLC.
++
++## Contributor patch channels
++
++Device-scoped experimental patch sources can be registered alongside the stable
++OneOS patches. See the [patch authoring and publishing guide](docs/fold8-patch-channels.md)
++for supported file schemas, source registration, build examples, testing and rollback.
+diff --git a/switcher/assets/oneos_switch.sh b/switcher/assets/oneos_switch.sh
+index 9e38b33..b649e7d 100755
+--- a/switcher/assets/oneos_switch.sh
++++ b/switcher/assets/oneos_switch.sh
+@@ -14,8 +14,12 @@ APP="${ONEOS_APP:-0}"
+ # it was. Up to run 35 system.raw was only checked at [4/6], after setenforce
+ # 0, the persist snapshot, the watchdogs, disable_rescue and the BPF update,
+ # and that exit undid none of them.
++# linux-s24: for a Linux guest SELinux goes permissive at the very start (see below). A refusal gives it back, so a refused switch still
++# leaves One UI exactly as it was.
++S24_SE_PREV=""
+ refuse() {
+     echo "PREFLIGHT REFUSED: $*"
++    [ "$S24_SE_PREV" = Enforcing ] && setenforce 1 2>/dev/null
+     echo "Nothing on the phone was changed; One UI keeps running."
+     exit 2
+ }
+@@ -34,6 +38,16 @@ root_only() {
+ }
+ [ "$(id -u 2>/dev/null)" = 0 ] || refuse "not running as root"
+ 
++# linux-s24 (Galaxy S24, Exynos 2400, android14-6.1; "temp root": nothing is flashed, the guest lives in userdata): a Linux guest (the stage has
++# rootfs.distro or x400/distro.env, written by x400-debian/oneos/deploy.sh or x400-common/deploy.sh) runs under Samsung's policy with contexts that
++# policy does not know (the DRM nodes, dma_heap, the loop-mounted image), so SELinux is made permissive here, first thing. return_to_oneui.sh
++# puts it back to enforcing (the original setenforce 0 further down is kept: it is idempotent).
++if [ -f "$STAGE/rootfs.distro" ] || [ -f "$STAGE/x400/distro.env" ]; then
++    S24_SE_PREV=$(getenforce 2>/dev/null)
++    setenforce 0 2>/dev/null || true
++    echo "linux-s24: SELinux $S24_SE_PREV -> $(getenforce 2>/dev/null || echo unknown) (Linux guest)"
++fi
++
+ # 0.5.29: Android's own logcat, first in PATH for this session and everything it starts (the watcher, the
+ # return, the capture). On a Galaxy S24 FE (reports e15e83eb, e3b995a7) the "logcat" root's shell found was
+ # another program ("error: unexpected argument '-d' found / Usage: logcat <COMMAND>"): the full session log
+diff --git a/x400-common/deploy.sh b/x400-common/deploy.sh
+index 8b1541e..666fa8e 100755
+--- a/x400-common/deploy.sh
++++ b/x400-common/deploy.sh
+@@ -53,13 +53,20 @@ X400_NEED_SYNCFD_SHIM=0"
+     *) echo "unknown distro: $DISTRO" >&2; exit 2 ;;
+ esac
+ 
++# Galaxy S24: X400_GPU=drm (default) = Mesa RADV/Zink on the kernel's /dev/dri; no libhybris, no Venus server, no Vulkan layer to stage.
++# X400_GPU=venus stages the Venus route (x400vt, libvulkan_virtio, the layer).
++X400_GPU=${X400_GPU:-drm}
+ VT=${X400_VT:-$ROOT/out/venus-build-import/virgl_test_server}
+ [ -f "$VT" ] || VT="$ROOT/out/venus-build/virgl_test_server"
+-for f in "$ROOT/out/display/x400-display.dex" "$ROOT/out/display/libx400display.so" "$VT" \
+-         "$BINS/capture" "$BINS/inputd" "$BINS/keys" "$BINS/pend" "$BINS/x400_kwin_input.so" \
+-         "$BINS/libVkLayer_x400_drmid.so" "$BINS/VkLayer_x400_drmid.json"; do
++for f in "$ROOT/out/display/x400-display.dex" "$ROOT/out/display/libx400display.so" \
++         "$BINS/capture" "$BINS/inputd" "$BINS/keys" "$BINS/pend" "$BINS/x400_kwin_input.so"; do
+     [ -f "$f" ] || { echo "missing $f (run build scripts first)" >&2; exit 1; }
+ done
++if [ "$X400_GPU" = venus ]; then
++    for f in "$VT" "$BINS/libVkLayer_x400_drmid.so" "$BINS/VkLayer_x400_drmid.json"; do
++        [ -f "$f" ] || { echo "missing $f (X400_GPU=venus; run build scripts first)" >&2; exit 1; }
++    done
++fi
+ 
+ [ "$(su_ id -u | tr -d '\r')" = 0 ] || { echo "no root on the tablet" >&2; exit 1; }
+ su_ "grep -q \" $STAGE/rootfs \" /proc/mounts && echo mounted" | grep -q mounted && { echo "a session is mounted ($STAGE/rootfs); return to One UI first" >&2; exit 1; }
+@@ -101,7 +108,7 @@ adb_ push "$COM/guest_prepare.sh" "$COM/guest_start.sh" "$ROOT/x400/oneos/persis
+          "$BINS/x400_kwin_input.so" "$INC/" >/dev/null
+ adb_ push "$TMPENV" "$INC/distro.env" >/dev/null
+ rm -f "$TMPENV"
+-adb_ push "$VT" "$INC/x400vt" >/dev/null
++[ "$X400_GPU" = venus ] && adb_ push "$VT" "$INC/x400vt" >/dev/null
+ [ -f "$ROOT/out/display/x400-loopdio" ] && adb_ push "$ROOT/out/display/x400-loopdio" "$INC/x400-loopdio" >/dev/null
+ [ "$DISTRO" = debian ] && [ -f "$ROOT/out/debian-shims/x400_kwin_hz.so" ] && adb_ push "$ROOT/out/debian-shims/x400_kwin_hz.so" "$INC/" >/dev/null
+ 
+@@ -110,13 +117,15 @@ su_ "cp -f $INC/guest_prepare.sh $INC/guest_start.sh $INC/persist-reset.sh $STAG
+      cd $INC && cp -f * $STAGE/x400/ && rm -f $STAGE/x400/guest_prepare.sh $STAGE/x400/guest_start.sh $STAGE/x400/persist-reset.sh && \
+      chmod 755 $STAGE/x400/* && chmod 644 $STAGE/x400/distro.env && chown -R 0:0 $STAGE/x400 && rm -rf $INC"
+ 
+-# Vulkan layer + optional syncfd shim
+-adb_ push "$BINS/libVkLayer_x400_drmid.so" "$BINS/VkLayer_x400_drmid.json" /data/local/tmp/ >/dev/null
+-[ -f "$BINS/libx400_syncfd.so" ] && adb_ push "$BINS/libx400_syncfd.so" /data/local/tmp/ >/dev/null
+-su_ "cd /data/local/tmp && mv -f libVkLayer_x400_drmid.so VkLayer_x400_drmid.json $STAGE/x400/lib/ && [ -f libx400_syncfd.so ] && mv -f libx400_syncfd.so $STAGE/x400/lib/ || true; chmod 644 $STAGE/x400/lib/* && chown -R 0:0 $STAGE/x400/lib"
++# Vulkan layer + optional syncfd shim (Venus only: with the real DRM node the render node ids are the real ones)
++if [ "$X400_GPU" = venus ]; then
++    adb_ push "$BINS/libVkLayer_x400_drmid.so" "$BINS/VkLayer_x400_drmid.json" /data/local/tmp/ >/dev/null
++    [ -f "$BINS/libx400_syncfd.so" ] && adb_ push "$BINS/libx400_syncfd.so" /data/local/tmp/ >/dev/null
++    su_ "cd /data/local/tmp && mv -f libVkLayer_x400_drmid.so VkLayer_x400_drmid.json $STAGE/x400/lib/ && [ -f libx400_syncfd.so ] && mv -f libx400_syncfd.so $STAGE/x400/lib/ || true; chmod 644 $STAGE/x400/lib/* && chown -R 0:0 $STAGE/x400/lib"
++fi
+ 
+ # Optional patched libvulkan_virtio override (Ubuntu/Debian)
+-if [ -n "$VIRTIO_SO" ] && [ -f "$VIRTIO_SO" ]; then
++if [ "$X400_GPU" = venus ] && [ -n "$VIRTIO_SO" ] && [ -f "$VIRTIO_SO" ]; then
+     adb_ push "$VIRTIO_SO" /data/local/tmp/x400-virtio.tmp >/dev/null
+     su_ "mv -f /data/local/tmp/x400-virtio.tmp $STAGE/x400/libvulkan_virtio.so && chmod 644 $STAGE/x400/libvulkan_virtio.so && chcon u:object_r:apex_data_file:s0 $STAGE/x400/libvulkan_virtio.so 2>/dev/null; chown 0:0 $STAGE/x400/libvulkan_virtio.so"
+ fi
+@@ -131,16 +140,9 @@ else
+     su_ "rm -rf $STAGE/x400/mesa25"
+ fi
+ 
+-# Optional native Mali-G68 libhybris stack (Arch / compatible distros)
+-if [ "$DISTRO" = arch ] && [ -f "$ROOT/out/hybris/install/opt/hybris/lib/libEGL_libhybris.so.0" ]; then
+-    tar -C "$ROOT/out/hybris/install/opt/hybris" --exclude='*.c' --exclude='*.sh' --exclude='gdb.cmd' --exclude='*.py' -cf /tmp/x400-hybris.tar .
+-    adb_ push /tmp/x400-hybris.tar /data/local/tmp/x400-hybris.tar >/dev/null
+-    rm -f /tmp/x400-hybris.tar
+-    su_ "rm -rf $STAGE/x400/hybris && mkdir -p $STAGE/x400/hybris && /data/adb/ksu/bin/busybox tar -C $STAGE/x400/hybris -xf /data/local/tmp/x400-hybris.tar && rm -f /data/local/tmp/x400-hybris.tar && chown -R 0:0 $STAGE/x400/hybris && chmod -R a+rX $STAGE/x400/hybris"
+-    echo "libhybris native Mali-G68 staged"
+-else
+-    su_ "rm -rf $STAGE/x400/hybris"
+-fi
++# libhybris (native Mali-G68 stack) is gone: the Galaxy S24 uses the kernel's /dev/dri through Mesa RADV/Zink. A leftover stage from the tablet is removed.
++su_ "rm -rf $STAGE/x400/hybris"
++echo "kernel GPU nodes on this phone:"; su_ "ls -l /dev/dri /dev/dma_heap 2>&1 | head -n 20" || true
+ 
+ # Hardware groups: host binaries from x400/<group>/stage + guest binaries from out/<distro>/bins + unified setup.sh
+ for gn in audio camera input radio sensors shortcuts user; do
+diff --git a/x400-common/guest_start.sh b/x400-common/guest_start.sh
+index 23a3cb1..76a6d1e 100755
+--- a/x400-common/guest_start.sh
++++ b/x400-common/guest_start.sh
+@@ -38,6 +38,22 @@ done
+ [ "$OLD" -gt 0 ] && say "ended $OLD process(es) of an earlier x400 session"
+ $BB mount --make-rprivate / || { say "FATAL: could not make the mounts private"; exit 1; }
+ [ -x "$R/usr/bin/kwin_wayland" ] || { say "FATAL: $R is not the Linux image (guest_prepare.sh mounts it)"; exit 1; }
++# --- Galaxy S24 (Exynos 2400, android14-6.1) profile -------------------------------------------------------------------------------
++# "Temp root": nothing is flashed, the guest lives in userdata. SELinux is also made permissive here (oneos_switch.sh already did it at its start; this
++# is the safety net when this script is run on its own): the Linux guest touches /dev/dri, /dev/dma_heap and a loop-mounted image under Samsung's policy.
++# return_to_oneui.sh puts enforcing back.
++setenforce 0 2>/dev/null; say "SELinux: $(getenforce 2>/dev/null || echo unknown)"
++# Panel: 1080x2340 portrait at 120 Hz (X400_W / X400_H / X400_HZ change it). Exported: the display helper reads X400_HZ, capture reads X400_W/X400_H.
++# The desktop session starts with an empty environment (env -i), so it gets them from /tmp/x400-display.env, written below.
++X400_W=${X400_W:-1080}; X400_H=${X400_H:-2340}; X400_HZ=${X400_HZ:-120}
++# the display helper's layer is already in the panel's own portrait orientation: no 90 degree projection (the tablet's landscape panel needed ROTATION_90)
++X400_PROJ_ROT=${X400_PROJ_ROT:-0}
++export X400_W X400_H X400_HZ X400_PROJ_ROT
++# GPU: drm (default) = Mesa RADV through Zink on the kernel's /dev/dri/renderD128; venus = Venus over Samsung's Vulkan (x400vt server); sw = llvmpipe.
++# A DRM probe that fails in the guest falls back to llvmpipe, never to a black screen.
++X400_GPU=${X400_GPU:-drm}
++export X400_GPU
++say "profile: ${X400_W}x${X400_H}@${X400_HZ} Hz, GPU=$X400_GPU"
+ 
+ # Guest virtual filesystems (bounded /tmp and /dev/shm to avoid unbounded tmpfs growth in long sessions)
+ mkdir -p "$D/fb" "$D/logs"
+@@ -48,6 +64,20 @@ $BB mount -t devpts -o newinstance,ptmxmode=0666,mode=620 devpts "$R/dev/pts" 2>
+ mkdir -p "$R/dev/shm" && $BB mount -t tmpfs -o mode=1777,size=512m tmpfs "$R/dev/shm"
+ $BB mount -t proc proc "$R/proc"
+ $BB mount -t sysfs sysfs "$R/sys"
++# The kernel's DRM and dma-buf heap nodes (Xclipse 940: /dev/dri/card0 and /dev/dri/renderD128, /dev/dma_heap/*) go into the guest. /dev is bound whole above
++# (a plain bind, not a recursive one), and the two directories are bound again by name so they stay there if /dev is ever made differently.
++# 0666 so the desktop user (not root) can open the render node and allocate from the heaps.
++for dn in dri dma_heap; do
++    if [ -d "/dev/$dn" ]; then
++        mkdir -p "$R/dev/$dn" 2>/dev/null
++        $BB mount --bind "/dev/$dn" "$R/dev/$dn" && say "/dev/$dn bound into the guest ($(ls "/dev/$dn" | tr '\n' ' '))" || say "WARNING: could not bind /dev/$dn into the guest"
++    else
++        say "WARNING: /dev/$dn does not exist on this kernel"
++    fi
++done
++chmod 666 /dev/dri/* 2>/dev/null
++chmod 666 /dev/dma_heap/* 2>/dev/null
++[ -c /dev/dri/renderD128 ] || say "WARNING: no /dev/dri/renderD128: the desktop will fall back to llvmpipe"
+ # Delegated cgroup v2 subtree for guest systemd --user (isolated from Android's /sys/fs/cgroup)
+ X400_CG=/sys/fs/cgroup/x400-user
+ if [ "${X400_SYSTEMD_USER:-1}" != 0 ] && [ -f /sys/fs/cgroup/cgroup.procs ]; then
+@@ -56,6 +86,11 @@ if [ "${X400_SYSTEMD_USER:-1}" != 0 ] && [ -f /sys/fs/cgroup/cgroup.procs ]; the
+ fi
+ $BB mount -t tmpfs -o mode=1777,size=32m tmpfs "$D/fb" || say "tmpfs for the frame file failed: it stays on $D/fb (f2fs)"
+ mkdir -p "$R/tmp/fb"; $BB mount --bind "$D/fb" "$R/tmp/fb"
++# What the desktop session needs from the profile (it starts with an empty environment): session-inner.sh sources this file.
++{
++    echo "X400_W=$X400_W"; echo "X400_H=$X400_H"; echo "X400_HZ=$X400_HZ"; echo "X400_GPU=$X400_GPU"
++    echo "X400_TOUCH_DEV=${X400_TOUCH_DEV:-}"; echo "X400_PEN_DEV=${X400_PEN_DEV:-}"
++} > "$R/tmp/x400-display.env"
+ 
+ # Pass host-side flags into the clean chroot environment via /tmp markers
+ [ -e "$STAGE/x400/kwin-perf" ] && : > "$R/tmp/x400-kwin-perf"
+@@ -74,21 +109,8 @@ if [ -d "$STAGE/x400/lib" ]; then
+     mkdir -p "$R/tmp/x400/lib" && $BB mount --bind "$STAGE/x400/lib" "$R/tmp/x400/lib" && say "x400 Vulkan layer bound at /tmp/x400/lib" || say "!!! x400 Vulkan layer could not be bound"
+ fi
+ 
+-# Native Mali-G68 libhybris stack (runs in our already-private mount namespace after --make-rprivate /)
+-USE_HYBRIS=0
+-if [ "${X400_GPU:-auto}" != zink ] && [ "${X400_GPU:-auto}" != sw ] && [ -f "$STAGE/x400/hybris/lib/libEGL_libhybris.so.0" ]; then
+-    for d in system vendor apex odm; do
+-        [ -d "/$d" ] || continue
+-        mkdir -p "$R/$d"
+-        $BB mount --rbind "/$d" "$R/$d"
+-    done
+-    [ -d /dev/binderfs ] && [ ! -e "$R/dev/binderfs/hwbinder" ] && $BB mount --bind /dev/binderfs "$R/dev/binderfs"
+-    mkdir -p "$R/opt/hybris"
+-    $BB mount --bind "$STAGE/x400/hybris" "$R/opt/hybris"
+-    : > "$R/tmp/x400-hybris"
+-    USE_HYBRIS=1
+-    say "libhybris native Mali-G68 bound at /opt/hybris (+ /system /vendor /apex /odm)"
+-fi
++# libhybris is gone: the S24's GPU is the kernel's own DRM node (/dev/dri, bound above) driven by Mesa RADV/Zink inside the guest.
++# Nothing of Android's /system, /vendor or /apex is bound into the guest any more.
+ 
+ # Auto-detect library directory (/usr/lib on Arch, /usr/lib/aarch64-linux-gnu on Debian/Ubuntu)
+ LIBDIR=${X400_LIBDIR:-}
+@@ -169,15 +191,15 @@ echo "[Pivoted Root] SurfaceFlinger PID: $SF_PID"
+ n=0; while [ $n -lt 50 ] && ! service check SurfaceFlinger 2>/dev/null | grep -q ': found'; do n=$((n + 1)); sleep 0.1; done
+ say "surfaceflinger $SF_PID up after $((n))00 ms"
+ 
+-# Venus server (host side) — only needed when NOT using native libhybris Mali-G68
+-if [ "$USE_HYBRIS" = 0 ]; then
+-    VKR_DMA_HEAP_NODE=${X400_DMA_HEAP:-/dev/dma_heap/system-uncached} VKR_TRACE=${X400_VKR_TRACE:-} ANDROID_EMU_VK_LOADER_PATH=/system/lib64/libvulkan.so VIRGL_LOG_LEVEL=info \
+-        "$STAGE/x400/x400vt" --venus --no-fork --multi-clients --socket-path="$R/tmp/.virgl_test" > "$D/logs/venus.log" 2>&1 &
+-    say "Venus server $!"
+-    sleep 1
+-else
+-    say "Venus server skipped (native libhybris Mali-G68 active)"
+-fi
++# Venus server (host side): only for X400_GPU=venus|zink. The default (drm) has the guest's RADV/Zink open /dev/dri/renderD128 directly.
++case "$X400_GPU" in
++    venus|zink)
++        VKR_DMA_HEAP_NODE=${X400_DMA_HEAP:-/dev/dma_heap/system-uncached} VKR_TRACE=${X400_VKR_TRACE:-} ANDROID_EMU_VK_LOADER_PATH=/system/lib64/libvulkan.so VIRGL_LOG_LEVEL=info \
++            "$STAGE/x400/x400vt" --venus --no-fork --multi-clients --socket-path="$R/tmp/.virgl_test" > "$D/logs/venus.log" 2>&1 &
++        say "Venus server $!"
++        sleep 1 ;;
++    *) say "GPU: native DRM (RADV/Zink) on /dev/dri; no Venus server" ;;
++esac
+ 
+ # Tune VM for 6 GB Linux desktop (reduce aggressive Android zram swap=130 and keep hot dentries/inodes in RAM)
+ if [ "${X400_VM_TUNE:-1}" != 0 ]; then
+@@ -206,15 +228,17 @@ if [ "${X400_CPU_FULL:-1}" != 0 ]; then
+ fi
+ 
+ # Lightweight safety thermal guard (optional, default 78 C on BIG cluster; X400_THERMAL_CAP=0 disables)
++# Exynos 2400 (Galaxy S24): the prime/big cluster is the last cpufreq policy (the tablet's was policy4), found here instead of hard-coded
++BIGP=""; for p in /sys/devices/system/cpu/cpufreq/policy*; do [ -d "$p" ] && BIGP=$p; done
+ TCAP=${X400_THERMAL_CAP:-78}
+-if [ "$TCAP" != 0 ] && [ -w /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq ]; then
++if [ "$TCAP" != 0 ] && [ -n "$BIGP" ] && [ -w "$BIGP/scaling_max_freq" ]; then
+     (
+         BIG_Z=""
+         for z in /sys/class/thermal/thermal_zone*; do
+             case "$(cat "$z/type" 2>/dev/null)" in *BIG*|*big*|*cluster1*) BIG_Z=$z; break;; esac
+         done
+         [ -n "$BIG_Z" ] || exit 0
+-        MAXF=$(cat /sys/devices/system/cpu/cpufreq/policy4/cpuinfo_max_freq 2>/dev/null)
++        MAXF=$(cat $BIGP/cpuinfo_max_freq 2>/dev/null)
+         STEPF=1920000
+         HI=$((TCAP * 1000))
+         LO=$(((TCAP - 8) * 1000))
+@@ -222,9 +246,9 @@ if [ "$TCAP" != 0 ] && [ -w /sys/devices/system/cpu/cpufreq/policy4/scaling_max_
+         while [ ! -e "$STAGE/data/oneos_rec_stop" ]; do
+             t=$(cat "$BIG_Z/temp" 2>/dev/null || echo 0)
+             if [ "$t" -ge "$HI" ] && [ "$CAPPED" = 0 ]; then
+-                echo "$STEPF" > /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2>/dev/null && CAPPED=1
++                echo "$STEPF" > $BIGP/scaling_max_freq 2>/dev/null && CAPPED=1
+             elif [ "$t" -le "$LO" ] && [ "$CAPPED" = 1 ]; then
+-                echo "$MAXF" > /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2>/dev/null && CAPPED=0
++                echo "$MAXF" > $BIGP/scaling_max_freq 2>/dev/null && CAPPED=0
+             fi
+             sleep 10
+         done
+@@ -251,7 +275,7 @@ while [ $n -lt 120 ]; do
+     sleep 1; n=$((n + 1))
+ done
+ say "first frame after ${n}s"
+-"$STAGE/x400/display.sh" "$STAGE/x400" "$D/fb/fb.bin" 2112 1320 --power > "$D/logs/display.log" 2>&1 &
++"$STAGE/x400/display.sh" "$STAGE/x400" "$D/fb/fb.bin" "$X400_W" "$X400_H" --power > "$D/logs/display.log" 2>&1 &
+ say "display helper $!"
+ sleep 2
+ # Stop OneOSBootStatus cleanly via its official stop marker (~0.65 cores + ~158 MB RAM saved)
+diff --git a/x400-common/session-inner.sh b/x400-common/session-inner.sh
+index c030cc5..8215070 100755
+--- a/x400-common/session-inner.sh
++++ b/x400-common/session-inner.sh
+@@ -3,6 +3,22 @@
+ # Supports Ubuntu 26.04, Debian 13, and Arch Linux ARM (aarch64) via auto-detection and optional /tmp/x400-distro.env.
+ [ -f /tmp/x400-distro.env ] && . /tmp/x400-distro.env
+ 
++# Galaxy S24 profile (Exynos 2400): panel 1080x2340 portrait at 120 Hz, GPU on the kernel's DRM node. guest_start.sh writes /tmp/x400-display.env
++# (this session starts with an empty environment); these are the defaults when it is missing. Exported: capture reads X400_W/X400_H, the Hz shim reads X400_HZ.
++X400_W=1080; X400_H=2340; X400_HZ=120; X400_GPU=drm; X400_TOUCH_DEV=; X400_PEN_DEV=
++[ -f /tmp/x400-display.env ] && . /tmp/x400-display.env
++export X400_W X400_H X400_HZ
++# input nodes by name (event numbers differ between devices): the S24's touchscreen is "sec_touchscreen"; it has no S Pen
++find_input() {
++  for d in /sys/class/input/event*; do
++    [ -r "$d/device/name" ] || continue
++    if grep -q -i -E "$1" "$d/device/name" 2>/dev/null; then echo "/dev/input/${d##*/}"; return 0; fi
++  done
++  return 1
++}
++TOUCH=${X400_TOUCH_DEV:-$(find_input 'touchscreen' || echo /dev/input/event8)}
++PEN=${X400_PEN_DEV:-$(find_input 'e-pen|spen|s_pen' || echo none)}
++
+ U=${X400_USER:-x400}
+ if [ "$U" != root ] && [ -f /tmp/x400/user/setup.sh ] && PATH=/usr/bin:/usr/sbin:/bin:/sbin sh /tmp/x400/user/setup.sh > /tmp/x400-user.log 2>&1; then
+   UH=/home/$U; UIDN=$(id -u "$U")
+@@ -31,26 +47,18 @@ export VN_DEBUG=vtest VN_PERF=no_fence_feedback,no_semaphore_feedback,no_query_f
+ M=/tmp/x400/lib
+ [ -d "$M" ] || M=/tmp/mesa25/x400layer
+ 
+-hybris_env() {
+-  unset VK_LAYER_PATH VK_INSTANCE_LAYERS LD_LIBRARY_PATH LIBGL_DRIVERS_PATH __GLX_VENDOR_LIBRARY_NAME
+-  unset LIBGL_ALWAYS_SOFTWARE MESA_LOADER_DRIVER_OVERRIDE GALLIUM_DRIVER EGL_PLATFORM
+-  export __EGL_VENDOR_LIBRARY_FILENAMES=/opt/hybris/share/glvnd/egl_vendor.d/10_libhybris.json
+-  if [ -f /opt/hybris/share/vulkan/icd.d/hybris_mali_icd.json ]; then
+-    export VK_DRIVER_FILES=/opt/hybris/share/vulkan/icd.d/hybris_mali_icd.json
+-  fi
+-  export GBM_BACKEND=hybris
+-  export GBM_BACKENDS_PATH=/opt/hybris/lib/gbm
+-  export HYBRIS_LIBGLESV1=/opt/hybris/lib/libGLESv1_CM_libhybris.so.1
+-  export HYBRIS_LIBGLESV2=/opt/hybris/lib/libGLESv2_libhybris.so.2
+-  export LIBEGL=libGLES_mali.so
+-  export LIBGLESV2=libGLES_mali.so
+-  export HYBRIS_LD_LIBRARY_PATH=/vendor/lib64/egl:/vendor/lib64/hw:/vendor/lib64:/system/lib64:/apex/com.android.runtime/lib64/bionic:/opt/hybris/compat
+-  export KWIN_PERSISTENT_VBO=0
+-  export KWIN_NO_TIMER_QUERY=1
+-  export KWIN_DISABLE_VULKAN=1
+-  export QT_OPENGL=es2
+-  export QSG_RHI_BACKEND=opengl
+-  export MOZ_ENABLE_WAYLAND=1
++# Native DRM (Galaxy S24, Xclipse 940): Mesa's RADV Vulkan driver on /dev/dri/renderD128 and Zink (OpenGL over Vulkan) for KWin and Qt Quick, instead of Venus
++# (Mali-only workarounds) or libhybris. The Venus layer, its variables and the syncfd shim are not used: the render node ids are the real ones, and android14-6.1 has
++# DMA_BUF_IOCTL_{EXPORT,IMPORT}_SYNC_FILE. WLR_DRM_DEVICES is what a wlroots compositor reads; KWin --virtual ignores it (it is set because the S24 profile asks for it).
++drm_env() {
++  unset VK_LAYER_PATH VK_INSTANCE_LAYERS LD_LIBRARY_PATH LIBGL_DRIVERS_PATH __EGL_VENDOR_LIBRARY_FILENAMES GBM_BACKEND GBM_BACKENDS_PATH LIBGL_ALWAYS_SOFTWARE EGL_PLATFORM VN_DEBUG VN_PERF
++  RICD=""
++  for c in /usr/share/vulkan/icd.d/radeon_icd.aarch64.json /usr/share/vulkan/icd.d/radeon_icd.json; do
++    [ -f "$c" ] && { RICD=$c; break; }
++  done
++  if [ -n "$RICD" ]; then export VK_DRIVER_FILES=$RICD; else unset VK_DRIVER_FILES; fi
++  export MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink __GLX_VENDOR_LIBRARY_NAME=mesa
++  export WLR_DRM_DEVICES=/dev/dri/card0
+ }
+ 
+ zink_env() {
+@@ -75,32 +83,38 @@ sw_env() {
+ }
+ 
+ GPU_USED=sw
+-case "${X400_GPU:-auto}" in
++GPU_BACKEND=none
++case "$X400_GPU" in
+   sw) sw_env ;;
+-  hybris) hybris_env; GPU_USED=hybris ;;
+-  zink) zink_env; GPU_USED=zink ;;
+-  *)
+-    if [ -e /tmp/x400-hybris ] && [ -f /opt/hybris/lib/libEGL_libhybris.so.0 ]; then
+-      hybris_env
+-      as_user env EGL_PLATFORM=null timeout 10 eglinfo -B > /tmp/eglprobe.log 2>&1
+-      if grep -q -i 'Mali' /tmp/eglprobe.log; then
+-        GPU_USED=hybris
+-      fi
+-    fi
+-    if [ "$GPU_USED" = sw ] && [ -S /tmp/.virgl_test ]; then
++  zink) zink_env; GPU_USED=zink; GPU_BACKEND=venus ;;
++  venus)
++    if [ -S /tmp/.virgl_test ]; then
+       zink_env
+       as_user timeout 40 eglinfo -B > /tmp/eglprobe.log 2>&1
+       if awk '/^GBM platform:/ {g=1; next} /platform:/ {g=0} g' /tmp/eglprobe.log | grep -q -i 'renderer.*zink'; then
+-        GPU_USED=zink
++        GPU_USED=zink; GPU_BACKEND=venus
++      else
++        sw_env
++      fi
++    else
++      sw_env
++    fi ;;
++  *)
++    # default (drm): RADV + Zink on /dev/dri/renderD128 (the Galaxy S24's Xclipse 940); llvmpipe if the node is missing or Zink does not come up
++    if [ -c /dev/dri/renderD128 ]; then
++      drm_env
++      as_user timeout 40 eglinfo -B > /tmp/eglprobe.log 2>&1
++      if awk '/^GBM platform:/ {g=1; next} /platform:/ {g=0} g' /tmp/eglprobe.log | grep -q -i 'renderer.*zink'; then
++        GPU_USED=zink; GPU_BACKEND=drm
+       else
+         sw_env
+       fi
+-    elif [ "$GPU_USED" = sw ]; then
++    else
+       sw_env
+     fi ;;
+ esac
+ 
+-echo "x400: desktop GPU = $GPU_USED (distro=${X400_DISTRO:-unknown}, icd=$VK_DRIVER_FILES)" > /tmp/gpu-choice.txt
++echo "x400: desktop GPU = $GPU_USED ($GPU_BACKEND), panel ${X400_W}x${X400_H}@${X400_HZ} Hz (distro=${X400_DISTRO:-unknown}, icd=${VK_DRIVER_FILES:-none})" > /tmp/gpu-choice.txt
+ if [ "$GPU_USED" = zink ]; then
+   as_user timeout 40 vulkaninfo > /tmp/vulkaninfo.log 2>&1
+   { echo "== vulkan dma-buf extensions"; grep -o -E 'VK_(KHR_external_memory_fd|EXT_external_memory_dma_buf|EXT_queue_family_foreign|EXT_image_drm_format_modifier|KHR_external_semaphore_fd)' /tmp/vulkaninfo.log | sort -u; echo "== end"; } >> /tmp/gpu-choice.txt
+@@ -172,20 +186,20 @@ grp camera
+ KWIN=kwin_wayland
+ SHIM=""
+ # Only load syncfd-leak shim when needed (Debian/Ubuntu Mesa 25.0.7 stock; Arch source-patched mesa-x400 fixes it natively)
+-if [ "$GPU_USED" = zink ] && [ "${X400_NEED_SYNCFD_SHIM:-1}" != 0 ] && [ -z "$X400_NOSHIM" ] && [ -f "$M/libx400_syncfd.so" ]; then
++if [ "$GPU_USED" = zink ] && [ "$GPU_BACKEND" != drm ] && [ "${X400_NEED_SYNCFD_SHIM:-1}" != 0 ] && [ -z "$X400_NOSHIM" ] && [ -f "$M/libx400_syncfd.so" ]; then
+   SHIM="$M/libx400_syncfd.so"
+ fi
+ 
+ PEND=0
+-if [ -x /tmp/pend ] && [ -f /tmp/x400_kwin_input.so ] && [ -e /tmp/x400-pen-tablet ]; then
+-  mkdir -p /run/udev/data; /tmp/pend --pen /dev/input/event10 > /tmp/pend.log 2>&1 &
++if [ -x /tmp/pend ] && [ -f /tmp/x400_kwin_input.so ] && [ -e /tmp/x400-pen-tablet ] && [ "$PEN" != none ]; then
++  mkdir -p /run/udev/data; /tmp/pend --pen "$PEN" > /tmp/pend.log 2>&1 &
+   sleep 1; PEND=1
+   chmod 666 /dev/uinput 2>/dev/null
+   export KWIN_WAYLAND_EMULATE_TABLET=1
+   SHIM="${SHIM:+$SHIM:}/tmp/x400_kwin_input.so"
+ fi
+ 
+-if [ -f /tmp/x400_kwin_hz.so ] && [ "${X400_HZ:-90}" != 60 ]; then
++if [ -f /tmp/x400_kwin_hz.so ] && [ "$X400_HZ" != 60 ]; then
+   SHIM="${SHIM:+$SHIM:}/tmp/x400_kwin_hz.so"
+ fi
+ 
+@@ -212,7 +226,7 @@ if [ -e /tmp/x400-plasma-mobile ] && [ -d /usr/share/plasma/shells/org.kde.plasm
+   echo "x400: Plasma Mobile shell" >> /tmp/gpu-choice.txt
+ fi
+ [ "$MOBILE" = 1 ] && MOBILE_UNSET="unset QT_QUICK_BACKEND; "
+-as_user sh -c "${MOBILE_UNSET}exec $KWIN --virtual --no-lockscreen --width 2112 --height 1320 --socket wayland-x400 > /tmp/kwin.log 2>&1" &
++as_user sh -c "${MOBILE_UNSET}exec $KWIN --virtual --no-lockscreen --width $X400_W --height $X400_H --socket wayland-x400 > /tmp/kwin.log 2>&1" &
+ n=0; while [ $n -lt 50 ] && [ ! -S "$XDG_RUNTIME_DIR/wayland-x400" ]; do sleep 0.2; n=$((n + 1)); done
+ export WAYLAND_DISPLAY=wayland-x400 QT_QPA_PLATFORM=wayland
+ if [ "$SD_USER" = 1 ]; then
+@@ -220,13 +234,13 @@ if [ "$SD_USER" = 1 ]; then
+   command -v dbus-update-activation-environment >/dev/null && as_user dbus-update-activation-environment --systemd WAYLAND_DISPLAY QT_QPA_PLATFORM XDG_CURRENT_DESKTOP KDE_FULL_SESSION KDE_SESSION_VERSION 2>/dev/null || true
+ fi
+ 
+-HZ=${X400_HZ:-90}
++HZ=$X400_HZ
+ if [ "$HZ" != 60 ] && command -v kscreen-doctor >/dev/null; then
+   HZ_LO=$((HZ - 1))
+   n=0; while [ $n -lt 10 ]; do
+-    as_user kscreen-doctor -o 2>/dev/null | grep -a -q -E "2112x1320@($HZ|${HZ_LO}\.9)" || as_user kscreen-doctor output.1.addCustomMode.2112.1320.${HZ}000.full > /dev/null 2>&1
+-    as_user kscreen-doctor output.1.mode.2112x1320@$HZ > /tmp/hz.log 2>&1
+-    as_user kscreen-doctor -o 2>/dev/null | grep -a -E 'Modes' | grep -a -q -E "2112x1320@($HZ|${HZ_LO}\.9)[.0-9]*[^ ]*\*" && break
++    as_user kscreen-doctor -o 2>/dev/null | grep -a -q -E "${X400_W}x${X400_H}@($HZ|${HZ_LO}\.9)" || as_user kscreen-doctor output.1.addCustomMode.${X400_W}.${X400_H}.${HZ}000.full > /dev/null 2>&1
++    as_user kscreen-doctor output.1.mode.${X400_W}x${X400_H}@$HZ > /tmp/hz.log 2>&1
++    as_user kscreen-doctor -o 2>/dev/null | grep -a -E 'Modes' | grep -a -q -E "${X400_W}x${X400_H}@($HZ|${HZ_LO}\.9)[.0-9]*[^ ]*\*" && break
+     n=$((n + 1)); sleep 0.5
+   done
+   echo "x400: output mode $(as_user kscreen-doctor -o 2>/dev/null | grep -a Modes | grep -a -o '[0-9x]*@[0-9.]*[^ ]*[*]' | head -1) after $n retries" >> /tmp/gpu-choice.txt
+@@ -269,7 +283,7 @@ else
+ fi
+ 
+ sleep 1
+-/tmp/inputd --touch /dev/input/event8 --pen $([ "$PEND" = 1 ] && echo none || echo /dev/input/event10) --grab > /tmp/inputd.log 2>&1 &
++/tmp/inputd --touch "$TOUCH" --pen $([ "$PEND" = 1 ] && echo none || echo "$PEN") --rot 0 --size ${X400_W}x${X400_H} --orient none --grab > /tmp/inputd.log 2>&1 &
+ grp input
+ sleep 1
+ X400_MAXFR=${X400_MAXFR:-zero} PIPEWIRE_DEBUG=${PWDBG:-1} /tmp/capture /tmp/fb/fb.bin > /tmp/capture.log 2>&1 &
+diff --git a/x400-debian/S24.md b/x400-debian/S24.md
+new file mode 100644
+index 0000000..d54c435
+--- /dev/null
++++ b/x400-debian/S24.md
+@@ -0,0 +1,29 @@
++# Galaxy S24 (Exynos 2400, android14-6.1) on the x400-debian / x400-common scripts
++
++Patch `s24-debian.patch` on top of branch `x400`. Not run on a phone: every change below was syntax-checked (`sh -n`, `gcc -fsyntax-only` where the headers allow) and nothing else.
++
++## What changed
++- **Temp root, SELinux permissive.** `switcher/assets/oneos_switch.sh` runs `setenforce 0` right after the root check when the stage holds a Linux guest (`rootfs.distro` or `x400/distro.env`); a preflight refusal puts enforcing back. `guest_start.sh` repeats it (safety net). Nothing is flashed; the image, the layer and the logs stay in `/data/local/tmp/oneos` (userdata).
++- **GPU = the kernel's DRM node.** `guest_start.sh` (both) bind-mounts `/dev/dri` and `/dev/dma_heap` into the guest and runs `chmod 666 /dev/dri/* /dev/dma_heap/*`. `session-inner.sh` (both) has a new `drm_env`: `MESA_LOADER_DRIVER_OVERRIDE=zink`, `GALLIUM_DRIVER=zink`, `WLR_DRM_DEVICES=/dev/dri/card0`, `VK_DRIVER_FILES=<radeon_icd json>` (RADV). It is probed (`eglinfo -B`, GBM section must say zink) and falls back to llvmpipe, never to a black screen. No Venus server, no `x400_drmid` layer, no syncfd shim, no patched libgallium in this mode. `X400_GPU=venus` brings the old route back; `X400_GPU=sw` forces llvmpipe.
++- **libhybris removed** from `x400-common` (`guest_start.sh`, `session-inner.sh`, `deploy.sh`).
++- **Screen 1080x2340 @ 120 Hz** everywhere the tablet's 2112x1320 @ 90 was written: KWin `--width/--height`, `kscreen-doctor` modes, `capture.c` (reads `X400_W`/`X400_H`), the Hz shim (default 120), the display helper call, `inputd --rot 0 --size 1080x2340 --orient none`, and `x400/display/X400Display.java` (projection rotation from `X400_PROJ_ROT`, default 0; refresh pin default 120). Override with `X400_W`, `X400_H`, `X400_HZ`.
++- **Input and sensors:** touch node found by name (`touchscreen`) instead of `event8`; no S Pen (`--pen none`, `pend` not started); `x400-sensord --rotate` off by default (fixed portrait); backlight node auto-detected.
++
++## Build and run
++```
++patch -p1 < s24-debian.patch                  # or: git apply s24-debian.patch
++sh x400-debian/build-rootfs.sh                # -> out/debian-rootfs.ext4 (sudo, debootstrap, qemu-user-static)
++sh x400/input/build.sh                        # inputd, keys, pend
++sh x400-debian/input/build.sh                 # KWin shims (input, 120 Hz) -> out/debian-shims
++sh x400/display/build.sh                      # x400-display.dex + libx400display.so (NDK 28.2, javac, d8)
++sh x400-debian/display/build.sh               # capture (needs out/rootfs-plasma: sh x400/build-rootfs-plasma.sh)
++sh x400-debian/oneos/deploy.sh                # adb + root on the S24; stages everything, starts nothing
++adb shell su -c 'ONEOS_RETURN_MODE=inplace sh /data/local/tmp/oneos/oneos_switch.sh'
++```
++Back to One UI: Vol+ and Vol- for 3 s. Logs: `/data/local/tmp/oneos/data/x400/logs/` (`gpu-choice.txt` says which GPU the desktop got).
++
++## Open risks (read before flashing expectations)
++- **RADV needs an amdgpu-compatible kernel driver behind `/dev/dri/renderD128`.** Xclipse 940 is RDNA3-derived, but Samsung's kernel driver and userspace are proprietary; unless the node answers the amdgpu ioctls, RADV will not open it and the probe falls back to llvmpipe. `gpu-choice.txt` and `eglprobe` in it show what happened. Check first with `adb shell su -c 'ls -l /dev/dri; cat /sys/class/drm/renderD128/device/uevent'`.
++- The tablet-side workarounds (Mali `DepthCompareOp`, no sync-file ioctl, `libgallium` patch) are skipped in DRM mode, not re-measured on the S24.
++- The thermal guard in `x400-common/guest_start.sh` now takes the last cpufreq policy as the big cluster; its temperature zone is still found by name (`BIG`), so check `ls /sys/class/thermal/*/type` on the S24.
++- `x400/display/inputd.c` and `x400/display/capture.c` now default to the S24 (1080x2340, `--rot 0`); `ROTATION.md` still describes the tablet.
+diff --git a/x400-debian/build-rootfs.sh b/x400-debian/build-rootfs.sh
+index 2b98791..658e090 100755
+--- a/x400-debian/build-rootfs.sh
++++ b/x400-debian/build-rootfs.sh
+@@ -41,8 +41,13 @@ if [ -f x400/input/kwinrc-keyboard ]; then
+ fi
+ # Zink refuses dmabufs with the INVALID modifier on this driver; KWin 6.3.6's clients send them (see patch-zink-linear.py). The image keeps the patched library too: deploy.sh
+ # also binds it over the image's own, so an image built before this step still works
+-LG=$(ls "$R"/usr/lib/aarch64-linux-gnu/libgallium-25.0.7-*.so 2>/dev/null | head -n1 || true)
+-[ -n "$LG" ] && sudo python3 "$(dirname "$0")/patch-zink-linear.py" "$LG" || echo "WARNING: libgallium 25.0.7 not found or not the expected build: not patched"
++# Galaxy S24 (default, X400_GPU=drm): Zink runs on RADV with real DRM modifiers, so Mesa stays as Debian ships it. The patch (a Mali/Venus workaround) is only for X400_GPU=venus.
++if [ "${X400_GPU:-drm}" = venus ]; then
++  LG=$(ls "$R"/usr/lib/aarch64-linux-gnu/libgallium-25.0.7-*.so 2>/dev/null | head -n1 || true)
++  [ -n "$LG" ] && sudo python3 "$(dirname "$0")/patch-zink-linear.py" "$LG" || echo "WARNING: libgallium 25.0.7 not found or not the expected build: not patched"
++else
++  echo "X400_GPU=${X400_GPU:-drm}: libgallium left unpatched (RADV/Zink on /dev/dri)"
++fi
+ sudo chroot "$R" apt-get clean; sudo rm -rf "$R/var/lib/apt/lists/"* "$R/var/cache/apt/"*.bin
+ umnt
+ sudo rm -f "$R/usr/bin/qemu-aarch64-static" "$R/etc/resolv.conf"
+diff --git a/x400-debian/display/capture.c b/x400-debian/display/capture.c
+index e453cd8..a0e5eb5 100644
+--- a/x400-debian/display/capture.c
++++ b/x400-debian/display/capture.c
+@@ -292,6 +292,9 @@ int main(int argc, char **argv)
+   uint8_t b[2048]; struct spa_pod_builder pb = SPA_POD_BUILDER_INIT(b, sizeof b);
+   const struct spa_pod *params[2]; int np = 0;
+   const char *fr = getenv("X400_FRAMES");
++  // Galaxy S24: the panel is 1080x2340 (portrait); session-inner.sh exports X400_W / X400_H (the tablet's 2112x1320 was hard-coded here)
++  const char *ew = getenv("X400_W"), *eh = getenv("X400_H");
++  uint32_t cap_w = ew && atoi(ew) > 0 ? (uint32_t)atoi(ew) : 1080, cap_h = eh && atoi(eh) > 0 ? (uint32_t)atoi(eh) : 2340;
+   // Debian (KWin 6.3.6): KWin 6.3 offers maxFramerate as a range {max, min=1/1, max} where 6.6 has min=0/1, so the fixed 0/1 that x400/display/capture.c asks for (it keeps KWin
+   // from deferring each record by 1000*denom/num ms: 11 ms against an 11.1 ms cycle at 90 Hz) is outside what 6.3 offers and the stream fails with "no more input formats".
+   // X400_MAXFR=zero (as on Ubuntu) | range (default: 1/1..1000/1, which overlaps 6.3's range) | omit (no maxFramerate in our offer)
+@@ -304,7 +307,7 @@ int main(int argc, char **argv)
+     if (dm) spa_pod_builder_add(&pb, SPA_FORMAT_VIDEO_format, SPA_POD_CHOICE_ENUM_Id(3, SPA_VIDEO_FORMAT_BGRA, SPA_VIDEO_FORMAT_BGRx, SPA_VIDEO_FORMAT_BGRA), 0);
+     else spa_pod_builder_add(&pb, SPA_FORMAT_VIDEO_format, SPA_POD_CHOICE_ENUM_Id(3, SPA_VIDEO_FORMAT_BGRx, SPA_VIDEO_FORMAT_BGRx, SPA_VIDEO_FORMAT_BGRA), 0);
+     spa_pod_builder_add(&pb,
+-      SPA_FORMAT_VIDEO_size, SPA_POD_CHOICE_RANGE_Rectangle(&SPA_RECTANGLE(2112, 1320), &SPA_RECTANGLE(1, 1), &SPA_RECTANGLE(8192, 8192)),
++      SPA_FORMAT_VIDEO_size, SPA_POD_CHOICE_RANGE_Rectangle(&SPA_RECTANGLE(cap_w, cap_h), &SPA_RECTANGLE(1, 1), &SPA_RECTANGLE(8192, 8192)),
+       SPA_FORMAT_VIDEO_framerate, SPA_POD_CHOICE_RANGE_Fraction(&SPA_FRACTION(60, 1), &SPA_FRACTION(0, 1), &SPA_FRACTION(1000, 1)), 0);
+     if (mfm == 0) spa_pod_builder_add(&pb, SPA_FORMAT_VIDEO_maxFramerate, SPA_POD_Fraction(&SPA_FRACTION(0, 1)), 0);
+     else if (mfm == 1) spa_pod_builder_add(&pb, SPA_FORMAT_VIDEO_maxFramerate, SPA_POD_CHOICE_RANGE_Fraction(&SPA_FRACTION(1000, 1), &SPA_FRACTION(0, 1), &SPA_FRACTION(1000, 1)), 0);
+diff --git a/x400-debian/display/kwin-hz-shim.c b/x400-debian/display/kwin-hz-shim.c
+index 496b7c6..b5bcaf9 100644
+--- a/x400-debian/display/kwin-hz-shim.c
++++ b/x400-debian/display/kwin-hz-shim.c
+@@ -1,7 +1,7 @@
+ // LD_PRELOAD shim for KWin 6.3.6 (Debian 13): the --virtual output gets one 60 Hz mode and 6.3 has no way to add another (no kscreen-doctor addCustomMode,
+ // no kwinoutputconfig.json customModes, no --refresh-rate). VirtualOutput::init makes it with OutputMode::OutputMode(QSize const&, uint refreshMilliHz, Flags) with 60000
+ // (libkwin 6.3.6 0x54bea0: mov w2,#0xea60 then bl OutputMode ctor through the PLT; the constructor is exported, 0x221be0). This exports the same symbol: when the refresh rate
+-// is 60000 it asks for X400_HZ (default 90) * 1000 instead and calls the real one. Only KWin's `--virtual` loads one 60000 mode, so nothing else is touched.
++// is 60000 it asks for X400_HZ (default 120, the Galaxy S24's panel) * 1000 instead and calls the real one. Only KWin's `--virtual` loads one 60000 mode, so nothing else is touched.
+ #define _GNU_SOURCE
+ #include <dlfcn.h>
+ #include <stdint.h>
+@@ -19,7 +19,7 @@ __attribute__((visibility("default"))) void _ZN4KWin10OutputModeC1ERK5QSizej6QFl
+ 	}
+ 	if (refresh == 60000) {
+ 		const char *e = getenv("X400_HZ");
+-		unsigned hz = e ? (unsigned)atoi(e) : 90;
++		unsigned hz = e ? (unsigned)atoi(e) : 120;
+ 		if (hz >= 30 && hz <= 144 && hz != 60) { fprintf(stderr, "x400_kwin_hz: OutputMode 60000 -> %u\n", hz * 1000); refresh = hz * 1000; }
+ 	}
+ 	real(self, size, refresh, flags);
+diff --git a/x400-debian/oneos/deploy.sh b/x400-debian/oneos/deploy.sh
+index 40fc21d..009aef8 100755
+--- a/x400-debian/oneos/deploy.sh
++++ b/x400-debian/oneos/deploy.sh
+@@ -13,11 +13,20 @@ SERIAL="${ANDROID_SERIAL:-$(adb get-serialno 2>/dev/null)}"
+ export ANDROID_SERIAL="$SERIAL"
+ adb_() { adb -s "$SERIAL" "$@"; }
+ su_() { adb_ shell "su -c '$*'"; }
++# Galaxy S24: X400_GPU=drm (default) = Mesa RADV/Zink on the kernel's /dev/dri, no Venus server, no Vulkan layer, no syncfd shim to stage.
++# X400_GPU=venus stages the old Venus route (x400vt, libvulkan_virtio, the layer).
++X400_GPU=${X400_GPU:-drm}
++case "$X400_GPU" in venus) VENUS=1 ;; *) VENUS=0 ;; esac
+ for f in "$ROOT/out/display/x400-display.dex" "$ROOT/out/display/libx400display.so" "$ROOT/out/debian-display/capture" \
+-         "$ROOT/x400/display/bin/inputd" "$ROOT/out/venus-build/virgl_test_server" "$ROOT/out/mesa25/root/x400layer/libx400_syncfd.so" \
+-         "$ROOT/out/mesa25/root/x400layer/libVkLayer_x400_drmid.so" "$ROOT/out/mesa25/root/x400layer/VkLayer_x400_drmid.json"; do
++         "$ROOT/x400/display/bin/inputd"; do
+     [ -f "$f" ] || { echo "missing $f (build it first: x400/README.md)" >&2; exit 1; }
+ done
++if [ "$VENUS" = 1 ]; then
++    for f in "$ROOT/out/venus-build/virgl_test_server" "$ROOT/out/mesa25/root/x400layer/libx400_syncfd.so" \
++             "$ROOT/out/mesa25/root/x400layer/libVkLayer_x400_drmid.so" "$ROOT/out/mesa25/root/x400layer/VkLayer_x400_drmid.json"; do
++        [ -f "$f" ] || { echo "missing $f (X400_GPU=venus; build it first: x400/README.md)" >&2; exit 1; }
++    done
++fi
+ # The same copy OneOS's scripts/deploy-phone.sh makes of its session scripts and helpers (switcher/assets/*.sh and its HELPERS list,
+ # same owner and modes), and the image as system.raw. Not through deploy-phone.sh itself: its "plain umount" lint refuses
+ # OneOS 0.5.34's own guest_prepare.sh:5423-5439 (not used here: the Linux guest_prepare.sh replaces it) and oneos_switch.sh:55
+@@ -60,13 +69,19 @@ adb_ push "$DEB/oneos/guest_prepare.sh" "$DEB/oneos/guest_start.sh" "$DEB/oneos/
+ adb_ push "$ROOT/out/display/x400-display.dex" "$ROOT/out/display/libx400display.so" "$ROOT/x400/display/display.sh" \
+          "$ROOT/out/debian-display/capture" "$ROOT/x400/display/bin/inputd" $(for k in $KEYS; do echo "$ROOT/out/input/$k"; done) $SHIM_FILES "$DEB/phone/session-inner.sh" \
+          "$DEB/phone/cpu-sample.sh" "$INC/" >/dev/null
+-# the server with VCMD_RESOURCE_IMPORT_FD (x400/venus/vtest-import.patch) when it was built, else the plain one
+-VT=$ROOT/out/venus-build-import/virgl_test_server; [ -f "$VT" ] || VT=$ROOT/out/venus-build/virgl_test_server
+-# X400_VT=<path> uses another server binary (for instance the one built with the VKR_TRACE prints)
+-[ -n "${X400_VT:-}" ] && VT=$X400_VT
+-adb_ push "$VT" "$INC/x400vt" >/dev/null
+-# the guest's libvulkan_virtio with the dma-buf import (x400-debian/venus/guest-mesa/build.sh, Mesa 25.0.7), if built
+-if [ -f "$ROOT/out/debian-mesa-guest/libvulkan_virtio.so" ]; then
++VT_COPY=""
++if [ "$VENUS" = 1 ]; then
++    # the server with VCMD_RESOURCE_IMPORT_FD (x400/venus/vtest-import.patch) when it was built, else the plain one
++    VT=$ROOT/out/venus-build-import/virgl_test_server; [ -f "$VT" ] || VT=$ROOT/out/venus-build/virgl_test_server
++    # X400_VT=<path> uses another server binary (for instance the one built with the VKR_TRACE prints)
++    [ -n "${X400_VT:-}" ] && VT=$X400_VT
++    adb_ push "$VT" "$INC/x400vt" >/dev/null
++    VT_COPY=x400vt
++fi
++# the guest's libvulkan_virtio with the dma-buf import (x400-debian/venus/guest-mesa/build.sh, Mesa 25.0.7), if built (Venus only)
++if [ "$VENUS" = 0 ]; then
++    su_ "rm -f $STAGE/x400/libvulkan_virtio.so"
++elif [ -f "$ROOT/out/debian-mesa-guest/libvulkan_virtio.so" ]; then
+     adb_ push "$ROOT/out/debian-mesa-guest/libvulkan_virtio.so" "$INC/libvulkan_virtio.so" >/dev/null
+     su_ "mkdir -p $STAGE/x400 && cp -f $INC/libvulkan_virtio.so $STAGE/x400/libvulkan_virtio.so && chmod 644 $STAGE/x400/libvulkan_virtio.so && chcon u:object_r:apex_data_file:s0 $STAGE/x400/libvulkan_virtio.so"
+ else
+@@ -75,11 +90,14 @@ else
+     echo "WARNING: no out/debian-mesa-guest/libvulkan_virtio.so (x400-debian/venus/guest-mesa/build.sh): the guest keeps Debian's own, without the dma-buf import" >&2
+ fi
+ su_ "cp -f $INC/guest_prepare.sh $INC/guest_start.sh $INC/persist-reset.sh $STAGE/ && chmod 755 $STAGE/guest_prepare.sh $STAGE/guest_start.sh $STAGE/persist-reset.sh && \
+-     mkdir -p $STAGE/x400 && cd $INC && cp -f x400-display.dex libx400display.so display.sh capture inputd $KEYS $SHIM_NAMES session-inner.sh cpu-sample.sh x400vt $STAGE/x400/ && \
++     mkdir -p $STAGE/x400 && cd $INC && cp -f x400-display.dex libx400display.so display.sh capture inputd $KEYS $SHIM_NAMES session-inner.sh cpu-sample.sh $VT_COPY $STAGE/x400/ && \
+      chmod 755 $STAGE/x400/* && chown -R 0:0 $STAGE/x400 $STAGE/guest_prepare.sh $STAGE/guest_start.sh $STAGE/persist-reset.sh && rm -rf $INC"
+ # the patched libgallium (x400-debian/patch-zink-linear.py applied to out/debian-rootfs's copy): bound by guest_start.sh over the image's own
+ LG=$(ls "$ROOT"/out/debian-rootfs/usr/lib/aarch64-linux-gnu/libgallium-25.0.7-*.so 2>/dev/null | head -1)
+-if [ -n "$LG" ] && [ "$(python3 -c "import struct,sys; print(hex(struct.unpack_from('<I', open(sys.argv[1],'rb').read(), 0xcf42a4)[0]))" "$LG")" = 0xd503201f ]; then
++if [ "$VENUS" = 0 ]; then
++    su_ "rm -f $STAGE/x400/libgallium.so"   # RADV/Zink: Debian's own Mesa, unpatched
++    echo "libgallium: not staged (X400_GPU=drm)"
++elif [ -n "$LG" ] && [ "$(python3 -c "import struct,sys; print(hex(struct.unpack_from('<I', open(sys.argv[1],'rb').read(), 0xcf42a4)[0]))" "$LG")" = 0xd503201f ]; then
+     adb_ push "$LG" /data/local/tmp/x400-libgallium.tmp >/dev/null
+     su_ "mkdir -p $STAGE/x400 && mv -f /data/local/tmp/x400-libgallium.tmp $STAGE/x400/libgallium.so && chmod 644 $STAGE/x400/libgallium.so && chcon u:object_r:apex_data_file:s0 $STAGE/x400/libgallium.so 2>/dev/null; chown 0:0 $STAGE/x400/libgallium.so"
+     echo "libgallium patched staged"
+@@ -103,11 +121,18 @@ for gd in "$DEB"/*/stage; do
+     su_ "rm -rf $STAGE/x400/groups/$gn && mkdir -p $STAGE/x400/groups/$gn && /data/adb/ksu/bin/busybox tar -C $STAGE/x400/groups/$gn -xf /data/local/tmp/x400-group-$gn.tar && chown -R 0:0 $STAGE/x400/groups/$gn && chmod -R a+rX $STAGE/x400/groups/$gn && rm -f /data/local/tmp/x400-group-$gn.tar"
+     rm -f /tmp/x400-group-$gn.tar; echo "group $gn staged"
+ done
+-# Debian has Mesa 25.0.7 itself (no $STAGE/x400/mesa25): only Vulkan layer x400_drmid and the syncfd shim go in $STAGE/x400/lib, bound at /usr/local/lib/x400 by guest_start.sh
+-LAYER=$ROOT/out/mesa25/root/x400layer
+-su_ "rm -rf $STAGE/x400/mesa25 && mkdir -p $STAGE/x400/lib"
+-adb_ push "$LAYER/libVkLayer_x400_drmid.so" "$LAYER/VkLayer_x400_drmid.json" "$LAYER/libx400_syncfd.so" /data/local/tmp/ >/dev/null
+-su_ "cd /data/local/tmp && cp -f libVkLayer_x400_drmid.so VkLayer_x400_drmid.json libx400_syncfd.so $STAGE/x400/lib/ && chmod 644 $STAGE/x400/lib/* && chown -R 0:0 $STAGE/x400/lib && rm -f libVkLayer_x400_drmid.so VkLayer_x400_drmid.json libx400_syncfd.so"
++# Debian has Mesa 25.0.7 itself (no $STAGE/x400/mesa25). Venus only: the Vulkan layer x400_drmid and the syncfd shim go in $STAGE/x400/lib, bound at /tmp/x400/lib by guest_start.sh
++su_ "rm -rf $STAGE/x400/mesa25"
++if [ "$VENUS" = 1 ]; then
++    LAYER=$ROOT/out/mesa25/root/x400layer
++    su_ "mkdir -p $STAGE/x400/lib"
++    adb_ push "$LAYER/libVkLayer_x400_drmid.so" "$LAYER/VkLayer_x400_drmid.json" "$LAYER/libx400_syncfd.so" /data/local/tmp/ >/dev/null
++    su_ "cd /data/local/tmp && cp -f libVkLayer_x400_drmid.so VkLayer_x400_drmid.json libx400_syncfd.so $STAGE/x400/lib/ && chmod 644 $STAGE/x400/lib/* && chown -R 0:0 $STAGE/x400/lib && rm -f libVkLayer_x400_drmid.so VkLayer_x400_drmid.json libx400_syncfd.so"
++else
++    su_ "rm -rf $STAGE/x400/lib"
++fi
++# the S24's kernel nodes the guest will use (guest_start.sh binds them): read only, nothing is changed
++echo "kernel GPU nodes on this phone:"; su_ "ls -l /dev/dri /dev/dma_heap 2>&1 | head -n 20" || true
+ su_ "ls -la $STAGE/x400; sha256sum $STAGE/guest_prepare.sh $STAGE/guest_start.sh"
+ echo "staged the Linux guest in $STAGE; start a session with:"
+ echo "  x400-debian/wait-oneui-ready.sh   (One UI must be settled first), then"
+diff --git a/x400-debian/oneos/guest_start.sh b/x400-debian/oneos/guest_start.sh
+index 565ab94..ebea104 100755
+--- a/x400-debian/oneos/guest_start.sh
++++ b/x400-debian/oneos/guest_start.sh
+@@ -36,6 +36,22 @@ done
+ [ "$OLD" -gt 0 ] && say "ended $OLD process(es) of an earlier x400 session"
+ $BB mount --make-rprivate / || { say "FATAL: could not make the mounts private"; exit 1; }
+ [ -x "$R/usr/bin/kwin_wayland" ] || { say "FATAL: $R is not the Linux image (guest_prepare.sh mounts it)"; exit 1; }
++# --- Galaxy S24 (Exynos 2400, android14-6.1) profile -------------------------------------------------------------------------------
++# "Temp root": nothing is flashed, the guest lives in userdata. SELinux is also made permissive here (oneos_switch.sh already did it at its start; this
++# is the safety net when this script is run on its own): the Linux guest touches /dev/dri, /dev/dma_heap and a loop-mounted image under Samsung's policy.
++# return_to_oneui.sh puts enforcing back.
++setenforce 0 2>/dev/null; say "SELinux: $(getenforce 2>/dev/null || echo unknown)"
++# Panel: 1080x2340 portrait at 120 Hz (X400_W / X400_H / X400_HZ change it). Exported: the display helper reads X400_HZ, capture reads X400_W/X400_H.
++# The desktop session starts with an empty environment (env -i), so it gets them from /tmp/x400-display.env, written below.
++X400_W=${X400_W:-1080}; X400_H=${X400_H:-2340}; X400_HZ=${X400_HZ:-120}
++# the display helper's layer is already in the panel's own portrait orientation: no 90 degree projection (the tablet's landscape panel needed ROTATION_90)
++X400_PROJ_ROT=${X400_PROJ_ROT:-0}
++export X400_W X400_H X400_HZ X400_PROJ_ROT
++# GPU: drm (default) = Mesa RADV through Zink on the kernel's /dev/dri/renderD128; venus = Venus over Samsung's Vulkan (x400vt server); sw = llvmpipe.
++# A DRM probe that fails in the guest falls back to llvmpipe, never to a black screen.
++X400_GPU=${X400_GPU:-drm}
++export X400_GPU
++say "profile: ${X400_W}x${X400_H}@${X400_HZ} Hz, GPU=$X400_GPU"
+ 
+ # The guest's own writable places, in this namespace only.
+ mkdir -p "$D/fb" "$D/logs"
+@@ -47,9 +63,28 @@ $BB mount -t devpts -o newinstance,ptmxmode=0666,mode=620 devpts "$R/dev/pts" 2>
+ mkdir -p "$R/dev/shm" && $BB mount -t tmpfs -o mode=1777,size=512m tmpfs "$R/dev/shm"
+ $BB mount -t proc proc "$R/proc"
+ $BB mount -t sysfs sysfs "$R/sys"
++# The kernel's DRM and dma-buf heap nodes (Xclipse 940: /dev/dri/card0 and /dev/dri/renderD128, /dev/dma_heap/*) go into the guest. /dev is bound whole above
++# (a plain bind, not a recursive one), and the two directories are bound again by name so they stay there if /dev is ever made differently.
++# 0666 so the desktop user (not root) can open the render node and allocate from the heaps.
++for dn in dri dma_heap; do
++    if [ -d "/dev/$dn" ]; then
++        mkdir -p "$R/dev/$dn" 2>/dev/null
++        $BB mount --bind "/dev/$dn" "$R/dev/$dn" && say "/dev/$dn bound into the guest ($(ls "/dev/$dn" | tr '\n' ' '))" || say "WARNING: could not bind /dev/$dn into the guest"
++    else
++        say "WARNING: /dev/$dn does not exist on this kernel"
++    fi
++done
++chmod 666 /dev/dri/* 2>/dev/null
++chmod 666 /dev/dma_heap/* 2>/dev/null
++[ -c /dev/dri/renderD128 ] || say "WARNING: no /dev/dri/renderD128: the desktop will fall back to llvmpipe"
+ # The frame file (11 MB rewritten per frame) lives in RAM: on f2fs every frame dirtied pages the kernel then wrote to flash.
+ $BB mount -t tmpfs -o mode=1777,size=32m tmpfs "$D/fb" || say "tmpfs for the frame file failed: it stays on $D/fb (f2fs)"
+ mkdir -p "$R/tmp/fb"; $BB mount --bind "$D/fb" "$R/tmp/fb"
++# What the desktop session needs from the profile (it starts with an empty environment): session-inner.sh sources this file.
++{
++    echo "X400_W=$X400_W"; echo "X400_H=$X400_H"; echo "X400_HZ=$X400_HZ"; echo "X400_GPU=$X400_GPU"
++    echo "X400_TOUCH_DEV=${X400_TOUCH_DEV:-}"; echo "X400_PEN_DEV=${X400_PEN_DEV:-}"
++} > "$R/tmp/x400-display.env"
+ # $STAGE/x400/kwin-perf present: KWin logs its per-frame timing (session-inner.sh looks for /tmp/x400-kwin-perf)
+ [ -e "$STAGE/x400/kwin-perf" ] && : > "$R/tmp/x400-kwin-perf"
+ # $STAGE/x400/kwin-gdb (or X400_KWIN_GDB=1): run KWin under batch gdb (off by default to avoid ptrace overhead on signals).
+@@ -71,6 +106,7 @@ if [ -d "$STAGE/x400/lib" ]; then
+     mkdir -p "$R/tmp/x400/lib" && $BB mount --bind "$STAGE/x400/lib" "$R/tmp/x400/lib" && say "x400 Vulkan layer and syncfd shim bound at /tmp/x400/lib" || say "!!! x400 Vulkan layer could not be bound: Zink will fail and the desktop will run on llvmpipe"
+ fi
+ # libvulkan_virtio with the dma-buf import (x400/venus/guest-mesa), over the rootfs's own: the image is read-only, so a bind mount
++if [ "$X400_GPU" = venus ] || [ "$X400_GPU" = zink ]; then
+ if [ -f "$STAGE/x400/libvulkan_virtio.so" ]; then
+     VL=$(ls "$R"/usr/lib/aarch64-linux-gnu/libvulkan_virtio.so 2>/dev/null)
+     [ -n "$VL" ] && $BB mount --bind "$STAGE/x400/libvulkan_virtio.so" "$VL" && say "libvulkan_virtio with dma-buf import bound over $VL"
+@@ -81,6 +117,7 @@ if [ -f "$STAGE/x400/libgallium.so" ]; then
+     GL=$(ls "$R"/usr/lib/aarch64-linux-gnu/libgallium-25.0.7-*.so 2>/dev/null | head -1)
+     [ -n "$GL" ] && $BB mount --bind "$STAGE/x400/libgallium.so" "$GL" && say "libgallium (Zink: INVALID modifier accepted) bound over $GL"
+ fi
++fi
+ # KWin 6.3.6's screencast plugin with the max_framerate deferral removed (x400-debian/patch-kwin-screencast.py): without it every frame is held back ~11 ms and the stream drops to ~70 fps
+ if [ -f "$STAGE/x400/screencast.so" ]; then
+     SC=$R/usr/lib/aarch64-linux-gnu/qt6/plugins/kwin/plugins/screencast.so
+@@ -152,11 +189,16 @@ n=0; while [ $n -lt 50 ] && ! service check SurfaceFlinger 2>/dev/null | grep -q
+ say "surfaceflinger $SF_PID up after $((n))00 ms ($(service check SurfaceFlinger 2>/dev/null | tail -c 20))"
+ # No framework is left to power the panel on: ask surfaceflinger (the display helper does, with --power).
+ 
+-# The GPU: virglrenderer's Venus server, outside the chroot, on Samsung's Vulkan, its socket inside the guest's /tmp.
+-VKR_DMA_HEAP_NODE=${X400_DMA_HEAP:-/dev/dma_heap/system-uncached} VKR_TRACE=${X400_VKR_TRACE:-} ANDROID_EMU_VK_LOADER_PATH=/system/lib64/libvulkan.so VIRGL_LOG_LEVEL=info \
+-    "$STAGE/x400/x400vt" --venus --no-fork --multi-clients --socket-path="$R/tmp/.virgl_test" > "$D/logs/venus.log" 2>&1 &
+-say "Venus server $!"
+-sleep 1
++# The GPU. Default on the S24 (X400_GPU=drm): nothing to start here, the guest's Mesa (RADV through Zink) opens /dev/dri/renderD128 itself (bound above).
++# X400_GPU=venus (or zink) brings back the old route: virglrenderer's Venus server, outside the chroot, on Samsung's Vulkan, its socket inside the guest's /tmp.
++case "$X400_GPU" in
++    venus|zink)
++        VKR_DMA_HEAP_NODE=${X400_DMA_HEAP:-/dev/dma_heap/system-uncached} VKR_TRACE=${X400_VKR_TRACE:-} ANDROID_EMU_VK_LOADER_PATH=/system/lib64/libvulkan.so VIRGL_LOG_LEVEL=info \
++            "$STAGE/x400/x400vt" --venus --no-fork --multi-clients --socket-path="$R/tmp/.virgl_test" > "$D/logs/venus.log" 2>&1 &
++        say "Venus server $!"
++        sleep 1 ;;
++    *) say "GPU: native DRM (RADV/Zink) on /dev/dri; no Venus server" ;;
++esac
+ 
+ # CPU ceiling. One UI's power manager leaves a vote in cpufreq_limit/cpufreq_max_limit before the switch (1.5 of 2.4 GHz on the big cluster here) and with the
+ # framework stopped nothing lifts it: OneOS's heat cap only does when it can read the skin temperature from the guest's thermalservice, which this guest does not
+@@ -189,7 +231,7 @@ while [ $n -lt 120 ]; do
+     sleep 1; n=$((n + 1))
+ done
+ say "first frame after ${n}s"
+-"$STAGE/x400/display.sh" "$STAGE/x400" "$D/fb/fb.bin" 2112 1320 --power > "$D/logs/display.log" 2>&1 &
++"$STAGE/x400/display.sh" "$STAGE/x400" "$D/fb/fb.bin" "$X400_W" "$X400_H" --power > "$D/logs/display.log" 2>&1 &
+ say "display helper $!"
+ sleep 3
+ # What the desktop chose for its GPU (session-inner.sh probes Zink and falls back to llvmpipe), copied out of the guest's /tmp.
+diff --git a/x400-debian/phone/session-inner.sh b/x400-debian/phone/session-inner.sh
+index 45f4755..f651038 100644
+--- a/x400-debian/phone/session-inner.sh
++++ b/x400-debian/phone/session-inner.sh
+@@ -1,6 +1,21 @@
+ # linux-x400 (Debian 13 port of x400/phone/session-inner.sh): runs inside the chroot (as root). Starts PipeWire, KWin (virtual), Plasma and the capture to /tmp/fb/fb.bin.
+ # The desktop and its apps (PipeWire, KWin, Plasma, Dolphin...) run as the user X400_USER (default x400, uid 12000, made by x400/user/stage/setup.sh); what needs root stays root:
+ # the hardware groups (/dev/input, the radio, the sockets of the host side), inputd and capture. X400_USER=root, or a setup that fails, runs everything as root as before.
++# Galaxy S24 profile (Exynos 2400): panel 1080x2340 portrait at 120 Hz, GPU on the kernel's DRM node. guest_start.sh writes /tmp/x400-display.env
++# (this session starts with an empty environment); these are the defaults when it is missing. Exported: capture reads X400_W/X400_H, the Hz shim reads X400_HZ.
++X400_W=1080; X400_H=2340; X400_HZ=120; X400_GPU=drm; X400_TOUCH_DEV=; X400_PEN_DEV=
++[ -f /tmp/x400-display.env ] && . /tmp/x400-display.env
++export X400_W X400_H X400_HZ
++# input nodes by name (event numbers differ between devices): the S24's touchscreen is "sec_touchscreen"; it has no S Pen
++find_input() {
++  for d in /sys/class/input/event*; do
++    [ -r "$d/device/name" ] || continue
++    if grep -q -i -E "$1" "$d/device/name" 2>/dev/null; then echo "/dev/input/${d##*/}"; return 0; fi
++  done
++  return 1
++}
++TOUCH=${X400_TOUCH_DEV:-$(find_input 'touchscreen' || echo /dev/input/event8)}
++PEN=${X400_PEN_DEV:-$(find_input 'e-pen|spen|s_pen' || echo none)}
+ U=${X400_USER:-x400}
+ if [ "$U" != root ] && [ -f /tmp/x400/user/setup.sh ] && PATH=/usr/bin:/usr/sbin:/bin:/sbin sh /tmp/x400/user/setup.sh > /tmp/x400-user.log 2>&1; then
+   UH=/home/$U; UIDN=$(id -u $U)
+@@ -31,26 +46,53 @@ zink_env() {
+   if [ -e /tmp/x400-eds ]; then export X400_NO_EDS=0; else export X400_NO_EDS=${X400_NO_EDS:-1}; fi
+   unset LIBGL_ALWAYS_SOFTWARE EGL_PLATFORM
+ }
++# Native DRM (Galaxy S24, Xclipse 940): Mesa's RADV Vulkan driver on /dev/dri/renderD128 and Zink (OpenGL over Vulkan) for KWin and Qt Quick, instead of Venus
++# (Mali-only workarounds) or libhybris. The Venus layer, its variables and the syncfd shim are not used: the render node ids are the real ones, and android14-6.1 has
++# DMA_BUF_IOCTL_{EXPORT,IMPORT}_SYNC_FILE. WLR_DRM_DEVICES is what a wlroots compositor reads; KWin --virtual ignores it (it is set because the S24 profile asks for it).
++drm_env() {
++  unset VK_LAYER_PATH VK_INSTANCE_LAYERS LD_LIBRARY_PATH LIBGL_DRIVERS_PATH __EGL_VENDOR_LIBRARY_FILENAMES GBM_BACKEND GBM_BACKENDS_PATH LIBGL_ALWAYS_SOFTWARE EGL_PLATFORM VN_DEBUG VN_PERF
++  RICD=""
++  for c in /usr/share/vulkan/icd.d/radeon_icd.aarch64.json /usr/share/vulkan/icd.d/radeon_icd.json; do
++    [ -f "$c" ] && { RICD=$c; break; }
++  done
++  if [ -n "$RICD" ]; then export VK_DRIVER_FILES=$RICD; else unset VK_DRIVER_FILES; fi
++  export MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink __GLX_VENDOR_LIBRARY_NAME=mesa
++  export WLR_DRM_DEVICES=/dev/dri/card0
++}
+ sw_env() {
+   unset VK_LAYER_PATH VK_INSTANCE_LAYERS LD_LIBRARY_PATH LIBGL_DRIVERS_PATH __EGL_VENDOR_LIBRARY_FILENAMES GBM_BACKENDS_PATH __GLX_VENDOR_LIBRARY_NAME
+   export LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe GALLIUM_DRIVER=llvmpipe
+ }
+ GPU_USED=sw
+-case "${X400_GPU:-auto}" in
++GPU_BACKEND=none
++case "$X400_GPU" in
+   sw) sw_env ;;
+-  zink) zink_env; GPU_USED=zink ;;
+-  *)
++  zink) zink_env; GPU_USED=zink; GPU_BACKEND=venus ;;
++  venus)
+     zink_env
+-    # the Venus server must be answering (guest_start.sh starts it before this script); a probe that hangs is cut at 25 s
++    # the Venus server must be answering (guest_start.sh starts it before this script); a probe that hangs is cut at 40 s
+     # KWin's virtual backend makes its EGL display from a GBM device on the DRM render node, so the probe is eglinfo's GBM section
+     as_user timeout 40 eglinfo -B > /tmp/eglprobe.log 2>&1
+     if awk '/^GBM platform:/ {g=1; next} /platform:/ {g=0} g' /tmp/eglprobe.log | grep -q -i 'renderer.*zink'; then
+-      GPU_USED=zink
++      GPU_USED=zink; GPU_BACKEND=venus
++    else
++      sw_env
++    fi ;;
++  *)
++    # default (drm): RADV + Zink on /dev/dri/renderD128; llvmpipe when the node is missing or the probe does not come up with Zink
++    if [ -c /dev/dri/renderD128 ]; then
++      drm_env
++      as_user timeout 40 eglinfo -B > /tmp/eglprobe.log 2>&1
++      if awk '/^GBM platform:/ {g=1; next} /platform:/ {g=0} g' /tmp/eglprobe.log | grep -q -i 'renderer.*zink'; then
++        GPU_USED=zink; GPU_BACKEND=drm
++      else
++        sw_env
++      fi
+     else
+       sw_env
+     fi ;;
+ esac
+-echo "x400: desktop GPU = $GPU_USED" > /tmp/gpu-choice.txt
++echo "x400: desktop GPU = $GPU_USED ($GPU_BACKEND), panel ${X400_W}x${X400_H}@${X400_HZ} Hz" > /tmp/gpu-choice.txt
+ if [ "$GPU_USED" = zink ]; then
+   # what the guest's Vulkan offers for dma-buf: GBM only allocates real buffers if Zink reports dmabuf import/export
+   as_user timeout 40 vulkaninfo > /tmp/vulkaninfo.log 2>&1
+@@ -85,7 +127,7 @@ grp camera
+ # Opt-in gdb backtrace wrapper (X400_KWIN_GDB=1 or $STAGE/x400/kwin-gdb); off by default so ptrace never slows down KWin signals.
+ KWIN=kwin_wayland
+ # Zink 25.0.7 leaks one dma-buf fd per barrier on a client's buffer (the kernel has no DMA_BUF_IOCTL_EXPORT_SYNC_FILE): this shim closes it (x400/venus/zink-syncfd-leak.c)
+-SHIM=$M/libx400_syncfd.so; [ -f $SHIM ] && [ -z "$X400_NOSHIM" ] || SHIM=
++SHIM=$M/libx400_syncfd.so; [ -f $SHIM ] && [ -z "$X400_NOSHIM" ] && [ "$GPU_BACKEND" != drm ] || SHIM=
+ if [ "$GPU_USED" = zink ] && [ -e /tmp/x400-kwin-gdb ] && command -v gdb >/dev/null; then
+   KWIN="gdb -q -batch -ex 'handle SIGPIPE SIGUSR1 SIGUSR2 SIG34 SIG35 nostop noprint' ${SHIM:+-ex 'set environment LD_PRELOAD $SHIM'} -ex run -ex 'info registers pc' -ex 'thread apply all bt 25' --args kwin_wayland"
+ elif [ "$GPU_USED" = zink ] && [ -n "$SHIM" ]; then
+@@ -94,8 +136,8 @@ fi
+ # The S Pen as a tablet (x400/input/pend.c): pend makes a uinput tablet with the pen's pressure and tilt and the udev database entry libinput wants, and
+ # x400_kwin_input.so gives KWin's --virtual backend a libinput backend (it has none); both before KWin starts. On unless X400_PEN_TABLET=0 (guest_start.sh makes /tmp/x400-pen-tablet); without it, or without either file, the pen stays a mouse (inputd).
+ PEND=0
+-if [ -x /tmp/pend ] && [ -f /tmp/x400_kwin_input.so ] && [ -e /tmp/x400-pen-tablet ]; then
+-  mkdir -p /run/udev/data; /tmp/pend --pen /dev/input/event10 > /tmp/pend.log 2>&1 &
++if [ -x /tmp/pend ] && [ -f /tmp/x400_kwin_input.so ] && [ -e /tmp/x400-pen-tablet ] && [ "$PEN" != none ]; then
++  mkdir -p /run/udev/data; /tmp/pend --pen "$PEN" > /tmp/pend.log 2>&1 &
+   sleep 1; PEND=1
+   chmod 666 /dev/uinput 2>/dev/null
+   export KWIN_WAYLAND_EMULATE_TABLET=1
+@@ -104,7 +146,7 @@ if [ -x /tmp/pend ] && [ -f /tmp/x400_kwin_input.so ] && [ -e /tmp/x400-pen-tabl
+   case "$KWIN" in *LD_PRELOAD*) ;; *) KWIN="env LD_PRELOAD=$SHIM $KWIN";; esac
+ fi
+ # KWin 6.3.6 has no way to give the virtual output a 90 Hz mode (no kscreen-doctor addCustomMode): x400_kwin_hz.so makes its only 60000 mHz mode X400_HZ (default 90) one
+-if [ -f /tmp/x400_kwin_hz.so ] && [ "${X400_HZ:-90}" != 60 ]; then
++if [ -f /tmp/x400_kwin_hz.so ] && [ "$X400_HZ" != 60 ]; then
+   if [ -n "$SHIM" ]; then SHIM="$SHIM:/tmp/x400_kwin_hz.so"; else SHIM=/tmp/x400_kwin_hz.so; fi
+   KWIN=$(echo "$KWIN" | sed "s|LD_PRELOAD [^']*|LD_PRELOAD $SHIM|; s|env LD_PRELOAD=[^ ]*|env LD_PRELOAD=$SHIM|")
+   case "$KWIN" in *LD_PRELOAD*) ;; *) KWIN="env LD_PRELOAD=$SHIM $KWIN";; esac
+@@ -131,18 +173,18 @@ if [ -e /tmp/x400-plasma-mobile ] && [ -d /usr/share/plasma/shells/org.kde.plasm
+   echo "x400: Plasma Mobile shell" >> /tmp/gpu-choice.txt
+ fi
+ [ "$MOBILE" = 1 ] && MOBILE_UNSET="unset QT_QUICK_BACKEND; "
+-as_user sh -c "${MOBILE_UNSET}exec $KWIN --virtual --no-lockscreen --width 2112 --height 1320 --socket wayland-x400 > /tmp/kwin.log 2>&1" &
++as_user sh -c "${MOBILE_UNSET}exec $KWIN --virtual --no-lockscreen --width $X400_W --height $X400_H --socket wayland-x400 > /tmp/kwin.log 2>&1" &
+ sleep 6
+ export WAYLAND_DISPLAY=wayland-x400 QT_QPA_PLATFORM=wayland
+ # KWin's virtual output has one mode, 60 Hz. Add a 90 Hz mode (the panel's) and make it the current one before Plasma and the capture start (X400_HZ=120 or 60 for another).
+ # 90 since capture.c asks for maxFramerate 0/1: with the stream limited to 90/1 KWin deferred each record by 1000*denom/num ms (integer, 11 ms against an 11.1 ms cycle) and the helper
+ # showed 68-69 fps at 90 Hz; without that limit it shows 89.7-90.0 (wl-client, 3 runs, same session). 120 was chosen when that limit was there: 53 fps at 90 Hz, 57 at 100, 67 at 120.
+-HZ=${X400_HZ:-90}
++HZ=$X400_HZ
+ if [ "$HZ" != 60 ] && command -v kscreen-doctor >/dev/null; then
+   n=0; while [ $n -lt 10 ]; do
+-    as_user kscreen-doctor -o 2>/dev/null | grep -a -q "2112x1320@$HZ" || as_user kscreen-doctor output.1.addCustomMode.2112.1320.${HZ}000.full > /dev/null 2>&1
+-    as_user kscreen-doctor output.1.mode.2112x1320@$HZ > /tmp/hz.log 2>&1
+-    as_user kscreen-doctor -o 2>/dev/null | grep -a -E 'Modes' | grep -a -q "2112x1320@$HZ[.0-9]*\S*\*" && break
++    as_user kscreen-doctor -o 2>/dev/null | grep -a -q "${X400_W}x${X400_H}@$HZ" || as_user kscreen-doctor output.1.addCustomMode.${X400_W}.${X400_H}.${HZ}000.full > /dev/null 2>&1
++    as_user kscreen-doctor output.1.mode.${X400_W}x${X400_H}@$HZ > /tmp/hz.log 2>&1
++    as_user kscreen-doctor -o 2>/dev/null | grep -a -E 'Modes' | grep -a -q "${X400_W}x${X400_H}@$HZ[.0-9]*\S*\*" && break
+     n=$((n + 1)); sleep 1
+   done
+   echo "x400: output mode $(as_user kscreen-doctor -o 2>/dev/null | grep -a Modes | grep -a -o '[0-9x]*@[0-9.]*[^ ]*[*]' | head -1) after $n retries" >> /tmp/gpu-choice.txt
+@@ -187,7 +229,8 @@ if [ "$MOBILE" = 1 ]; then
+   ( n=0; while [ $n -lt 10 ]; do sleep 6; n=$((n + 1)); as_user qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect mobiletaskswitcher > /dev/null 2>&1; done ) &
+ fi
+ sleep 4
+-/tmp/inputd --touch /dev/input/event8 --pen $([ "$PEND" = 1 ] && echo none || echo /dev/input/event10) --grab > /tmp/inputd.log 2>&1 &
++# the S24's panel is portrait and the touch reports that same orientation: --rot 0, logical size = the panel's, no orientation file (the desktop does not turn)
++/tmp/inputd --touch "$TOUCH" --pen $([ "$PEND" = 1 ] && echo none || echo "$PEN") --rot 0 --size ${X400_W}x${X400_H} --orient none --grab > /tmp/inputd.log 2>&1 &
+ grp input
+ sleep 8
+ PIPEWIRE_DEBUG=${PWDBG:-2} /tmp/capture /tmp/fb/fb.bin > /tmp/capture.log 2>&1 &
+diff --git a/x400-debian/sensors/stage/guest.sh b/x400-debian/sensors/stage/guest.sh
+index b5847de..06337ad 100755
+--- a/x400-debian/sensors/stage/guest.sh
++++ b/x400-debian/sensors/stage/guest.sh
+@@ -17,8 +17,9 @@ export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
+ for up in /usr/libexec/upowerd /usr/lib/upowerd /usr/lib/aarch64-linux-gnu/upower/upowerd; do
+   [ -x "$up" ] && { "$up" > /tmp/upowerd.log 2>&1 & break; }
+ done
+-# --rotate: the display helper, capture and inputd follow KWin's output rotation (x400/display/ROTATION.md); X400_ROTATE=0 turns it off
+-if [ "${X400_ROTATE:-1}" = 1 ]; then
++# --rotate: the display helper, capture and inputd follow KWin's output rotation (x400/display/ROTATION.md). Off by default on the Galaxy S24: the desktop is a fixed
++# 1080x2340 portrait and the hook's logical sizes / rotation mapping were measured on the tablet's landscape panel. X400_ROTATE=1 turns it on.
++if [ "${X400_ROTATE:-0}" = 1 ]; then
+   exec $G/x400-sensord --rotate --hook $G/x400-rotate-hook > /tmp/sensord.log 2>&1
+ else
+   exec $G/x400-sensord > /tmp/sensord.log 2>&1
+diff --git a/x400-debian/sensors/stage/x400-brightness b/x400-debian/sensors/stage/x400-brightness
+index 6da4d70..bfa666d 100755
+--- a/x400-debian/sensors/stage/x400-brightness
++++ b/x400-debian/sensors/stage/x400-brightness
+@@ -1,11 +1,18 @@
+ #!/bin/sh
+-# x400-brightness: panel backlight of the SM-X400 (Samsung panel_drv, standard backlight class, 0..max_brightness = 0..308).
++# x400-brightness: panel backlight (Samsung panel_drv, standard backlight class, 0..max_brightness). The Galaxy S24's node is found by itself
++# (panel0-backlight on most Samsung phones; the Tab S10 Lite's was "panel"); X400_BACKLIGHT=/sys/class/backlight/<name> forces one.
+ # usage: x400-brightness              print "<value> <max> <percent>"
+ #        x400-brightness 40%          set by percent (1..100, never 0: 0 turns the panel black)
+ #        x400-brightness 120          set the raw value (1..max)
+ #        x400-brightness +10% | -10%  relative step
+ #        x400-brightness off | on     bl_power (panel stays alive, backlight off) -- touch still wakes nothing, use with care
+-BL=${X400_BACKLIGHT:-/sys/class/backlight/panel}
++BL=${X400_BACKLIGHT:-}
++if [ -z "$BL" ]; then
++  for c in /sys/class/backlight/panel0-backlight /sys/class/backlight/panel /sys/class/backlight/*; do
++    [ -e "$c/brightness" ] && { BL=$c; break; }
++  done
++fi
++[ -n "$BL" ] || BL=/sys/class/backlight/panel
+ [ -w "$BL/brightness" ] || { echo "x400-brightness: $BL/brightness not writable" >&2; exit 1; }
+ max=$(cat "$BL/max_brightness"); cur=$(cat "$BL/brightness")
+ case "$1" in
+diff --git a/x400/display/X400Display.java b/x400/display/X400Display.java
+index d5f6b8e..87690cb 100644
+--- a/x400/display/X400Display.java
++++ b/x400/display/X400Display.java
+@@ -36,7 +36,7 @@ public final class X400Display {
+         // stays dark though the layer is composed.
+         if (power) powerOn();
+         setProjection(w, h);
+-        if (!System.getenv().containsKey("X400_HZ_AUTO")) lockRefresh(Float.parseFloat(System.getenv().getOrDefault("X400_HZ", "90")));
++        if (!System.getenv().containsKey("X400_HZ_AUTO")) lockRefresh(Float.parseFloat(System.getenv().getOrDefault("X400_HZ", "120")));
+         Object layer = null, queue = null, surface = null;
+         int result;
+         try {
+@@ -101,6 +101,8 @@ public final class X400Display {
+     // portrait one (ROTATION_0, 1320x2112) and then this landscape layer (2112x1320) is shown squeezed and cut. Turn the display 90 like One UI has it.
+     // Same call DisplayManagerService makes (setDisplayProjection(ROTATION_90, layerStackRect, displayRect)); needs only surfaceflinger.
+     private static void setProjection(int w, int h) {
++        // Galaxy S24: the panel is portrait and the layer is already in its orientation: X400_PROJ_ROT=0 (default). The Tab S10 Lite's landscape layer needs 1 (ROTATION_90).
++        final int rot = Integer.parseInt(System.getenv().getOrDefault("X400_PROJ_ROT", "0"));
+         try {
+             Class<?> R = Class.forName("android.graphics.Rect");
+             Object rect = R.getConstructor(int.class, int.class, int.class, int.class).newInstance(0, 0, w, h);
+@@ -109,13 +111,13 @@ public final class X400Display {
+             Method m = null;
+             try {
+                 m = TX.getMethod("setDisplayProjection", Class.forName("android.os.IBinder"), int.class, R, R);
+-                m.invoke(tx, token, 1 /* ROTATION_90 */, rect, rect);
++                m.invoke(tx, token, rot, rect, rect);
+             } catch (Throwable onTransaction) {
+                 m = SC.getMethod("setDisplayProjection", Class.forName("android.os.IBinder"), int.class, R, R);
+-                m.invoke(null, token, 1, rect, rect);
++                m.invoke(null, token, rot, rect, rect);
+             }
+             TX.getMethod("apply").invoke(tx);
+-            log("display projection ROTATION_90 " + w + "x" + h + " (via " + m.getDeclaringClass().getSimpleName() + ")");
++            log("display projection rotation " + rot + " " + w + "x" + h + " (via " + m.getDeclaringClass().getSimpleName() + ")");
+         } catch (Throwable refused) {
+             log("the display projection could not be set (" + refused + ")");
+         }
+diff --git a/x400/display/capture.c b/x400/display/capture.c
+index a8b4b4c..c74e4d1 100644
+--- a/x400/display/capture.c
++++ b/x400/display/capture.c
+@@ -311,7 +311,7 @@ int main(int argc, char **argv)
+       spa_pod_builder_add(&pb, SPA_FORMAT_VIDEO_format, SPA_POD_CHOICE_ENUM_Id(3, SPA_VIDEO_FORMAT_BGRx, SPA_VIDEO_FORMAT_BGRx, SPA_VIDEO_FORMAT_BGRA), 0);
+     }
+     spa_pod_builder_add(&pb,
+-      SPA_FORMAT_VIDEO_size, SPA_POD_CHOICE_RANGE_Rectangle(&SPA_RECTANGLE(2112, 1320), &SPA_RECTANGLE(1, 1), &SPA_RECTANGLE(8192, 8192)),
++      SPA_FORMAT_VIDEO_size, SPA_POD_CHOICE_RANGE_Rectangle(&SPA_RECTANGLE(getenv("X400_W") && atoi(getenv("X400_W")) > 0 ? (uint32_t)atoi(getenv("X400_W")) : 1080, getenv("X400_H") && atoi(getenv("X400_H")) > 0 ? (uint32_t)atoi(getenv("X400_H")) : 2340), &SPA_RECTANGLE(1, 1), &SPA_RECTANGLE(8192, 8192)),
+       SPA_FORMAT_VIDEO_framerate, SPA_POD_CHOICE_RANGE_Fraction(&SPA_FRACTION(60, 1), &SPA_FRACTION(0, 1), &SPA_FRACTION(1000, 1)), 0);
+     if (mfm == 3) spa_pod_builder_add(&pb, SPA_FORMAT_VIDEO_maxFramerate, SPA_POD_CHOICE_RANGE_Fraction(&SPA_FRACTION(maxfps, 1), &SPA_FRACTION(0, 1), &SPA_FRACTION(maxfps, 1)), 0);
+     else if (mfm == 0) spa_pod_builder_add(&pb, SPA_FORMAT_VIDEO_maxFramerate, SPA_POD_Fraction(&SPA_FRACTION(0, 1)), 0);
+diff --git a/x400/display/inputd.c b/x400/display/inputd.c
+index 0621ad5..dfd6c1a 100644
+--- a/x400/display/inputd.c
++++ b/x400/display/inputd.c
+@@ -1,6 +1,6 @@
+ // linux-x400: reads the tablet's touchscreen (and pen) from /dev/input and injects them into KWin through
+ // org_kde_kwin_fake_input (KWIN_WAYLAND_NO_PERMISSION_CHECKS=1). Runs inside the chroot.
+-// The panel is landscape (2112x1320, Android rotation 1) while the touch reports the natural portrait 1320x2112:
++// OneDebian default: Galaxy S24, panel 1080x2340 portrait (Android rotation 0), touch in the same orientation: rot 0. (The Tab S10 Lite's landscape 2112x1320 panel needs --rot 1 --size 2112x1320.)
+ // rot 1 (default): x' = y * W / (Ymax+1), y' = (Xmax - x) * H / (Xmax+1)    rot 0: no rotation    rot 3: the opposite turn
+ // Rotation follows KWin's output: the orientation file (--orient, default /tmp/x400-orientation.env, written by x400/sensors/x400-rotate-hook) is read at
+ // start, on SIGHUP and when it is replaced (inotify), and sets the mapping and the logical size without letting go of the grab. The mapping comes from
+@@ -40,7 +40,7 @@ static volatile int reload;
+ static void on_sig(int n) { (void)n; stopping = 1; }
+ static void on_hup(int n) { (void)n; reload = 1; }
+ static struct zxdg_output_manager_v1 *xman; static struct wl_output *wout; static int xdg_size;
+-static int W = 2112, H = 1320, rot = 1, quiet, trace;
++static int W = 1080, H = 2340, rot = 0, quiet, trace;
+ // KWin's coordinates for fake_input are the logical ones (output size / scale: 1408x880 at scale 1.5), so the size comes from xdg_output and follows scale and rotation live
+ static void xo_pos(void *d, struct zxdg_output_v1 *o, int32_t x, int32_t y) { (void)d; (void)o; (void)x; (void)y; }
+ static void xo_size(void *d, struct zxdg_output_v1 *o, int32_t w, int32_t h)
