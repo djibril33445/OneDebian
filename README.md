@@ -1,6 +1,8 @@
+<p align="center"><img src="images/onedebian-icon.png" width="160" alt="OneDebian: the Debian swirl with an arrow back to One UI"></p>
+
 # OneDebian
 
-**A real Debian 13 desktop (KDE Plasma) on a Samsung Galaxy S24, with nothing flashed.**
+**A real Debian 13 system with Plasma Mobile (KDE) on a Samsung Galaxy S24, with nothing flashed.** The classic Plasma desktop is one switch away.
 
 OneDebian starts a Debian ARM64 container on top of the phone's One UI kernel ("temp root"): the image, the layers and the logs stay in `userdata`, One UI stays installed, and you return to it by holding **Volume Up + Volume Down for 3 s**. It is a fork of the `x400` branch of [OneOS](https://github.com/fahadalijaved/OneOS), itself derived from [OneLineage](https://github.com/WeWaffles/OneLineage); see [CREDITS.md](CREDITS.md). The previous README is kept in [docs/README-OneOS-upstream.md](docs/README-OneOS-upstream.md).
 
@@ -15,7 +17,9 @@ OneDebian starts a Debian ARM64 container on top of the phone's One UI kernel ("
 | Requirements | Root (KernelSU), One UI fully booted |
 | Display | 1080x2340, 120 Hz, fixed portrait |
 | GPU | Xclipse 940 through `/dev/dri/renderD128`: Mesa RADV + Zink |
-| Desktop | Debian 13, KDE Plasma 6.3, virtual KWin, PipeWire |
+| Shell | **Plasma Mobile** by default (touch, portrait); classic Plasma desktop with `X400_PLASMA_MOBILE=0` |
+| Desktop | Debian 13, KDE Plasma 6.3, virtual KWin, PipeWire, Plasma effects (blur, wobbly windows) |
+| Extras | Firefox, Chromium, LibreOffice, GIMP, dev tools + Podman, RetroArch, PPSSPP, Dolphin (`x400-debian/EXTRAS-S24`) |
 | Fallback | llvmpipe (CPU) if RADV/Zink fails to start, never a black screen |
 
 ## How it works
@@ -46,11 +50,11 @@ On the phone, with One UI settled:
 adb shell su -c 'ONEOS_RETURN_MODE=inplace sh /data/local/tmp/oneos/oneos_switch.sh'
 ```
 
-Back to One UI: Volume Up + Volume Down for 3 s, or the "Volver a One UI" icon. Logs: `/data/local/tmp/oneos/data/x400/logs/` (`gpu-choice.txt` says which GPU the desktop got).
+Back to One UI: Volume Up + Volume Down for 3 s, or the **Back to One UI** app (the icon above; in the Plasma Mobile app drawer, and on the classic desktop). Logs: `/data/local/tmp/oneos/data/x400/logs/` (`gpu-choice.txt` says which GPU the desktop got).
 
 ## Settings
 
-`X400_GPU=drm|venus|sw` (default `drm`), `X400_W`, `X400_H`, `X400_HZ`, `X400_SHARE=0|ro|rw`, `X400_PLASMA_MOBILE=1`, `X400_THERMAL_CAP=<°C>|0`, `X400_ROTATE=1`.
+`X400_GPU=drm|venus|sw` (default `drm`), `X400_W`, `X400_H`, `X400_HZ`, `X400_SHARE=0|ro|rw`, `X400_PLASMA_MOBILE=0|1` (default `1`: Plasma Mobile), `X400_THERMAL_CAP=<°C>|0`, `X400_ROTATE=1`, `X400_EFFECTS=0|1` (blur, wobbly windows), `X400_EXTRAS=0` (build only: skip the extras).
 
 ## Check first
 
