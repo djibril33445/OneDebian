@@ -51,8 +51,10 @@ jobs:
           sudo -E sh x400-debian/build-rootfs.sh
           sh x400/input/build.sh && sh x400-debian/input/build.sh
           sh x400/display/build.sh && sh x400-debian/display/build.sh
-          mkdir -p bundle && cp -r out/* x400-debian/oneos bundle/
-          tar --sparse -I 'zstd -T0 -6' -cf /mnt/build/OneDebian-S24-12GB.tar.zst bundle/
+          sudo rm -rf out/debian-rootfs
+          mkdir -p bundle && sudo cp -r out/* x400-debian/oneos bundle/
+          sudo tar --sparse -I 'zstd -T0 -6' -cf /mnt/build/OneDebian-S24-12GB.tar.zst bundle/
+          sudo chmod 666 /mnt/build/OneDebian-S24-12GB.tar.zst
 
       - uses: actions/upload-artifact@v4
         with:
