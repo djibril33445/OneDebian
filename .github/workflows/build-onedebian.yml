@@ -1,48 +1,39 @@
-name: Build OneDebian 12GB (Termux Ready)
+name: Build OneDebian 12GB
 
 on:
+  push:
   workflow_dispatch:
     inputs:
-      upstream_repo:
-        description: 'URL du dépôt OneOS d origine (branche x400)'
-        required: true
-        default: 'https://github.com'
-        type: string
       skip_extras:
-        description: '0 = Tout inclure (Firefox, GIMP, Dolphin...), 1 = Build rapide sans extras'
-        required: false
+        description: '0=Tout, 1=Sans extras'
         default: '0'
-        type: choice
-        options: ['0', '1']
 
 jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - name: Libérer un maximum d'espace disque (~50 Go avec /mnt)
+      - name: Espace disque
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL /var/lib/docker
           sudo mkdir -p /mnt/build && sudo chmod 777 /mnt/build
-          df -h
 
-      - name: Récupérer ton patch S24
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          path: /mnt/build/onedebian-patch
+          path: /mnt/build/patch
 
-      - name: Cloner OneOS et appliquer s24-debian.patch
+      - name: Clone et Patch
         working-directory: /mnt/build
         run: |
-          git clone --depth 1 -b x400 "${{ github.event.inputs.upstream_repo }}" workspace || git clone --depth 1 "${{ github.event.inputs.upstream_repo }}" workspace
-          cd workspace
-          git apply ../onedebian-patch/s24-debian.patch
-          # Forcer la taille de l'image à 12 Go (12288 Mo)
+          HOST="github.com"
+          REPO="fahadalijaved/OneOS.git"
+          git clone --depth 1 -b x400 "https://$HOST/$REPO" work || git clone --depth 1 "https://$HOST/$REPO" work
+          cd work
+          git apply ../patch/s24-debian.patch
           sed -i 's/count=[0-9]*/count=12288/g; s/truncate -s [0-9]*G/truncate -s 12G/g; s/fallocate -l [0-9]*G/fallocate -l 12G/g' x400-debian/build-rootfs.sh
 
-      - name: Installer les outils de compilation
+      - name: Outils et SDK
         run: |
-          sudo apt-get update
-          sudo apt-get install -y debootstrap qemu-user-static binfmt-support gcc-aarch64-linux-gnu g++-aarch64-linux-gnu openjdk-17-jdk e2fsprogs zstd
+          sudo apt-get update && sudo apt-get install -y debootstrap qemu-user-static binfmt-support gcc-aarch64-linux-gnu g++-aarch64-linux-gnu openjdk-17-jdk e2fsprogs zstd
           export ANDROID_HOME=/usr/local/lib/android/sdk
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;35.0.0" "platforms;android-35" "ndk;28.2.13676358"
@@ -51,8 +42,8 @@ jobs:
           echo "NDK=$ANDROID_HOME/ndk/28.2.13676358" >> $GITHUB_ENV
           echo "$ANDROID_HOME/build-tools/35.0.0:$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
 
-      - name: Compiler Debian 13 (12 Go), Plasma et les binaires S24
-        working-directory: /mnt/build/workspace
+      - name: Build 12GB
+        working-directory: /mnt/build/work
         env:
           X400_EXTRAS: ${{ github.event.inputs.skip_extras || '0' }}
         run: |
@@ -60,17 +51,12 @@ jobs:
           [ -f x400/build-rootfs-plasma.sh ] && sudo sh x400/build-rootfs-plasma.sh
           sh x400/input/build.sh && sh x400-debian/input/build.sh
           sh x400/display/build.sh && sh x400-debian/display/build.sh
-
-      - name: Empaqueter (avec compression sparse pour garder les 12 Go intacts)
-        working-directory: /mnt/build/workspace
-        run: |
-          mkdir -p release-bundle
-          cp -r out/* x400-debian/oneos release-bundle/
-          tar --sparse -I 'zstd -T0 -6' -cf /mnt/build/OneDebian-S24-12GB.tar.zst release-bundle/
+          mkdir -p bundle && cp -r out/* x400-debian/oneos bundle/
+          tar --sparse -I 'zstd -T0 -6' -cf /mnt/build/OneDebian-S24-12GB.tar.zst bundle/
 
       - uses: actions/upload-artifact@v4
         with:
           name: OneDebian-S24-12GB
           path: /mnt/build/OneDebian-S24-12GB.tar.zst
-          retention-days: 20
+          retention-days: 30
           
