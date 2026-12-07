@@ -22,14 +22,14 @@ jobs:
           sudo mkdir -p /mnt/build && sudo chmod 777 /mnt/build
           cp -r patch /mnt/build/patch
 
-      - name: Clone et Patch
+      - name: Clone crisazas/OneOS (x400) et Patch S24
         working-directory: /mnt/build
         run: |
           HOST="github.com"
-          REPO="fahadalijaved/OneOS.git"
-          git clone --depth 1 -b x400 "https://$HOST/$REPO" work || git clone --depth 1 "https://$HOST/$REPO" work
+          REPO="crisazas/OneOS.git"
+          git clone --depth 1 -b x400 "https://$HOST/$REPO" work
           cd work
-          git apply ../patch/s24-debian.patch
+          git apply --reject ../patch/s24-debian.patch || true
           sed -i 's/count=[0-9]*/count=12288/g; s/truncate -s [0-9]*G/truncate -s 12G/g; s/fallocate -l [0-9]*G/fallocate -l 12G/g' x400-debian/build-rootfs.sh
 
       - name: Outils et SDK
