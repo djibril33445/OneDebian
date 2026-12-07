@@ -49,7 +49,6 @@ jobs:
           X400_EXTRAS: ${{ github.event.inputs.skip_extras || '0' }}
         run: |
           sudo -E sh x400-debian/build-rootfs.sh
-          [ -f x400/build-rootfs-plasma.sh ] && sudo sh x400/build-rootfs-plasma.sh
           sh x400/input/build.sh && sh x400-debian/input/build.sh
           sh x400/display/build.sh && sh x400-debian/display/build.sh
           mkdir -p bundle && cp -r out/* x400-debian/oneos bundle/
