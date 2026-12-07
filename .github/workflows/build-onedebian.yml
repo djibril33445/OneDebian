@@ -12,14 +12,15 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v4
+        with:
+          path: patch
+
       - name: Espace disque
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL /var/lib/docker
           sudo mkdir -p /mnt/build && sudo chmod 777 /mnt/build
-
-      - uses: actions/checkout@v4
-        with:
-          path: /mnt/build/patch
+          cp -r patch /mnt/build/patch
 
       - name: Clone et Patch
         working-directory: /mnt/build
